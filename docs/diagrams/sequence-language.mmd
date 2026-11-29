@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser (page)
+    participant I as i18n.js
+    participant D as Dictionary (kk.js/ru.js/en.js)
+    participant S as localStorage
+    V->>B: Opens education.html
+    B->>I: DOMContentLoaded → init()
+    I->>S: getItem("lang")
+    S-->>I: "ru"
+    I->>D: I18N["ru"]
+    D-->>I: key → text map
+    I->>B: set html lang, textContent, title
+    V->>B: Clicks "Қазақша"
+    B->>I: setLanguage("kk")
+    I->>S: setItem("lang","kk")
+    I->>D: I18N["kk"]
+    I->>B: re-render all [data-i18n] in place
+    B-->>V: Same page now in Kazakh

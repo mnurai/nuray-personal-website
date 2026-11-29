@@ -1,0 +1,10 @@
+flowchart TD
+    H[index.html<br/>Home + future plans] --> E[education.html<br/>KBTU, NIS, subjects]
+    H --> A[activities.html<br/>hobbies, achievements, extracurricular]
+    H --> P[projects.html<br/>projects, skills]
+    H --> C[contact.html<br/>form, links, privacy]
+    X[404.html] -.-> H
+    subgraph Every page
+      N[Header: name, nav, language switcher KK/RU/EN]
+      F[Footer: GitHub, email, privacy]
+    end

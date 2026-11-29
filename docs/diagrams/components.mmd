@@ -1,0 +1,44 @@
+classDiagram
+    class Page {
+      +header
+      +nav
+      +main
+      +footer
+      +data-i18n attributes
+    }
+    class I18n {
+      -current: string
+      -supported: [kk, ru, en]
+      +init()
+      +resolveLanguage(): string
+      +setLanguage(lang)
+      +t(key): string
+      +render()
+    }
+    class Dictionary {
+      +kk: Map
+      +ru: Map
+      +en: Map
+    }
+    class Main {
+      +initMenu()
+      +markActiveLink()
+      +initReveal()
+    }
+    class ContactForm {
+      +validate(): bool
+      +showError(field, key)
+      +buildMailto(): string
+      +submit(e)
+    }
+    class StyleSheet
+    class Htaccess {
+      +forceHttps
+      +errorDocument404
+    }
+    Page --> I18n : uses
+    Page --> Main : uses
+    Page --> StyleSheet : styled by
+    I18n --> Dictionary : reads
+    ContactForm --> I18n : t() for messages
+    Htaccess ..> Page : serves
