@@ -1,0 +1,21 @@
+[PLANNING — do not write code yet]
+I am building a personal website for a university assignment (KBTU, Software Engineering, TSIS #01). Please review my requirements and design below and give me: (1) a file/folder structure, (2) the implementation order, (3) risks or gaps you see in my requirements, (4) anything that would not work on InfinityFree free static hosting. Keep the answer short.
+
+CONTEXT
+- Owner: Nuray Mukhambet, 3rd-year Information Systems student at KBTU (since 2024).
+- Hosting: InfinityFree free plan (Apache, PHP mail() disabled), upload via File Manager. HTTPS subdomain.
+- Tech constraint: plain HTML5 + CSS3 + vanilla JS. No React, no Tailwind, no npm runtime dependencies, no build step for production.
+- Languages: Kazakh (kk), Russian (ru), English (en). Switch on every page.
+
+PAGES: index.html (Home + future plans), education.html, activities.html, projects.html, contact.html, 404.html.
+
+KEY REQUIREMENTS
+FR-02/03 language selector on every page, remembered in localStorage, ?lang= parameter; FR-13 <html lang>, <title>, meta description translated.
+FR-08/09 contact form (name, email, message) with validation messages in the active language; on success opens mailto:n_mukhambet@kbtu.kz (no server).
+FR-11 nav collapses to accessible menu button on mobile. FR-12 custom 404.
+NFR: responsive 320–1920px, WCAG AA basics (skip link, focus, alt, labels, contrast), no cookies/trackers, HTTPS, text inserted with textContent only, page weight < 500 KB, prefers-reduced-motion, UTF-8.
+
+DESIGN
+- Translations in js/i18n/kk.js, ru.js, en.js (window.I18N.<lang> = {key:text}); elements use data-i18n="key", data-i18n-attr="placeholder:key".
+- js/i18n.js (language engine), js/main.js (menu, active link, reveal animation), js/contact.js (validation + mailto), css/style.css (CSS variables, mobile-first), .htaccess (force HTTPS, ErrorDocument 404, UTF-8).
+- Style: minimalist, like karpathy.ai — white background, one accent colour, lots of whitespace, system fonts.

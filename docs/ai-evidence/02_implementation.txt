@@ -1,0 +1,14 @@
+[BUILD] Implement the plan above as the first version. Use the attached photo as assets/nuray.jpg (portrait on Home, alt text translated).
+Decisions after your review: ?lang= wins for that visit and is saved to localStorage, then localStorage, then navigator.language (kk/ru), then en. Contact form shows an in-page success message AND the plain email address as fallback. Add an inline SVG favicon. Keep .htaccess minimal.
+Production files must be plain static HTML/CSS/JS (a package.json is allowed only for the local preview server). Keep code compact and commented. English text stays in the HTML as no-JS fallback.
+
+CONTENT (use only these facts — do not invent achievements, numbers or adjectives like "award-winning"):
+Home: Nuray Mukhambet — Information Systems student at KBTU (Kazakh-British Technical University), Almaty. Short intro: interested in how information systems and software help people and organisations work better. Future plans: graduate in 2028 and start a career in the IT industry, growing as a developer / information systems specialist.
+Education: KBTU, School of Information Systems and Engineering, major Information Systems, 3rd year, studying since 2024. Previous school: Nazarbayev Intellectual School (NIS), Taldykorgan.
+Completed subjects (1 line each, accurate): Programming Principles, Calculus, Discrete Mathematics, Databases, Object-Oriented Programming, Computer Architecture.
+Activities — Hobbies: reading, yoga, pilates. Achievements: History of Kazakhstan olympiads (participant/prize details not stated — say "olympiads in the History of Kazakhstan"), IELTS 7.5, SAT 1510. Extracurricular: volunteering; working as an assistant.
+Projects: (1) ZenFlow — team full-stack web app that adapts a daily to-do list to the user's sleep, mood and energy, using the Eisenhower matrix; Angular 17 + Django REST Framework, JWT auth; link https://github.com/mnurai/ZenFlow. (2) UMAY website — website for a medical company with a news section managed through an admin panel; HTML/CSS/JS + serverless functions; private client repository, no link. (3) This personal website — HTML/CSS/vanilla JS, 3 languages; link https://github.com/mnurai.
+Skills: HTML, CSS, JavaScript, Python, SQL, Angular, Django, Git.
+Contact: n_mukhambet@kbtu.kz, GitHub https://github.com/mnurai. Privacy statement: no cookies, analytics or trackers; the form does not store or send data to a server, it only opens the visitor's email app; language choice is kept in localStorage; only information the owner is comfortable sharing is published.
+
+Translate everything into Kazakh (Cyrillic) and Russian with natural wording; keys must be identical in kk.js, ru.js, en.js. Language button labels: "Қаз", "Рус", "Eng" with aria-labels "Қазақша", "Русский", "English".
