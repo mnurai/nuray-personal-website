@@ -1,0 +1,104 @@
+{
+  "target": "../bolt_v1",
+  "date": "2026-11-29T14:48:07.128Z",
+  "passed": 11,
+  "total": 16,
+  "results": [
+    {
+      "id": "T-01",
+      "name": "Navigation links resolve on every page",
+      "pass": false,
+      "detail": "index.html → http://127.0.0.1:43033/education (404); index.html → http://127.0.0.1:43033/activities (404); index.html → http://127.0.0.1:43033/projects (404); index.html → http://127.0.0.1:43033/contact (404)"
+    },
+    {
+      "id": "T-02",
+      "name": "Language switch (kk/ru/en) on all 5 pages updates <html lang>, title, aria-pressed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "T-03",
+      "name": "Selected language persists to another page (localStorage)",
+      "pass": true,
+      "detail": "lang=kk"
+    },
+    {
+      "id": "T-04",
+      "name": "?lang=ru parameter selects Russian",
+      "pass": true,
+      "detail": "ru | Проекты | Нурай Мухамбет"
+    },
+    {
+      "id": "T-05",
+      "name": "Translation key parity and completeness (KK/RU/EN)",
+      "pass": true,
+      "detail": "78 keys × 3 languages"
+    },
+    {
+      "id": "T-06",
+      "name": "No horizontal scroll at 320–1920 px (Kazakh, longest text)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "T-07",
+      "name": "Mobile menu: hidden by default, opens with aria-expanded=true, closes with Escape",
+      "pass": false,
+      "detail": "before=false after={\"exp\":\"true\",\"vis\":true} escape=true"
+    },
+    {
+      "id": "T-08",
+      "name": "Contact form shows 3 localized validation errors (and aria-invalid) in KK/RU/EN",
+      "pass": false,
+      "detail": "kk: aria-invalid on 0/3 fields; ru: aria-invalid on 0/3 fields; en: aria-invalid on 0/3 fields"
+    },
+    {
+      "id": "T-09",
+      "name": "Valid form → status message, no HTML injection, mailto to n_mukhambet@kbtu.kz",
+      "pass": true,
+      "detail": "mailto:n_mukhambet@kbtu.kz?subject=Message%20from%20Test%20%… status=\"Your email app should open now. If it does not, email n_mukh\""
+    },
+    {
+      "id": "T-10",
+      "name": "axe-core: 0 WCAG 2.1 AA violations on all 6 pages",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "T-11",
+      "name": "Keyboard: first Tab focuses visible skip link to #main",
+      "pass": true,
+      "detail": "{\"cls\":\"skip-link\",\"href\":\"#main\",\"outline\":\"solid\",\"main\":true}"
+    },
+    {
+      "id": "T-12",
+      "name": "External links use rel=\"noopener noreferrer\"; all images have alt",
+      "pass": false,
+      "detail": "rel:https://github.com/mnurai/ZenFlow; rel:https://github.com/mnurai"
+    },
+    {
+      "id": "T-13",
+      "name": "Unknown URL → HTTP 404 + custom page with link to Home",
+      "pass": true,
+      "detail": "status=404 h1=\"Page not found\""
+    },
+    {
+      "id": "T-14",
+      "name": "Each page < 500 KB, UTF-8, no JS errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "T-15",
+      "name": "prefers-reduced-motion: content fully visible immediately",
+      "pass": true,
+      "detail": "opacity=1"
+    },
+    {
+      "id": "T-16",
+      "name": "Without JavaScript the English content is visible",
+      "pass": false,
+      "detail": "opacity=0"
+    }
+  ]
+}

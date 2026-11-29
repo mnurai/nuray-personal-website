@@ -1,0 +1,13 @@
+{
+  "name": "site-tests",
+  "private": true,
+  "description": "Automated tests for the personal website (Playwright + axe-core)",
+  "scripts": {
+    "test": "node run-tests.js .. local"
+  },
+  "dependencies": {
+    "axe-core": "4.10.2",
+    "html-validate": "8.24.1",
+    "playwright": "1.49.1"
+  }
+}
