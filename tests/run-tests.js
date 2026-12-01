@@ -221,6 +221,36 @@ function serve(dir) {
     record('T-16', 'Without JavaScript the English content is visible', /KBTU/.test(t) && vis === '1', `opacity=${vis}`); await c3.close();
   }
 
+
+  // T-17 Shared header/footer identical on all pages (guards against drift between duplicated markup)
+  {
+    const norm = (h) => h.replace(/ aria-current="page"/g, '');
+    const parts = (p) => { const html = fs.readFileSync(path.resolve(srcDir, p), 'utf8'); const h = (html.match(/<header[\s\S]*?<\/header>/) || [''])[0]; const f = (html.match(/<footer[\s\S]*?<\/footer>/) || [''])[0]; return norm(h + f); };
+    const ref = parts('index.html'); const bad = PAGES.filter((p) => parts(p) !== ref);
+    record('T-17', 'Header, navigation, language switcher and footer identical on all 5 pages', bad.length === 0, bad.join(', '));
+  }
+
+  // T-18 Language switch happens in place (no reload, scroll position kept, ?lang removed)
+  {
+    await page.setViewportSize({ width: 375, height: 500 });
+    await page.goto(base + 'education.html?lang=en');
+    const cleanUrl = !/lang=/.test(page.url());
+    await page.evaluate(() => { window.__marker = 42; window.scrollTo({ top: 300, behavior: 'instant' }); });
+    const y0 = await page.evaluate(() => Math.round(window.scrollY));
+    await page.evaluate(() => document.querySelector('[data-lang="kk"]').click());
+    const st = await page.evaluate(() => ({ marker: window.__marker, y: Math.round(window.scrollY), lang: document.documentElement.lang, h1: document.querySelector('h1').textContent }));
+    record('T-18', 'Switching language re-renders in place (no reload, scroll kept, clean URL)', st.marker === 42 && st.lang === 'kk' && st.y === y0 && y0 > 0 && cleanUrl, 'scrollBefore=' + y0 + ' ' + JSON.stringify(st) + ' cleanUrl=' + cleanUrl);
+  }
+
+  // T-19 Nested missing URL: 404 page still styled and its Home link works
+  {
+    const r = await page.goto(base + 'a/b/missing-page');
+    const styled = await page.evaluate(() => getComputedStyle(document.querySelector('.site-header') || document.body).borderBottomStyle === 'solid');
+    const home = await page.$eval('main a.text-link', (a) => a.href).catch(() => '');
+    const hr = home ? await page.request.get(home) : null;
+    record('T-19', 'Nested missing URL → styled 404 with working Home link and language switcher', r.status() === 404 && styled && hr && hr.status() === 200 && !!(await page.$('[data-lang="ru"]')), `status=${r.status()} styled=${styled} home=${home} (${hr && hr.status()})`);
+  }
+
   await browser.close(); if (srv) srv.close();
   const passed = results.filter((r) => r.pass).length;
   console.log(`\n${passed}/${results.length} passed`);
