@@ -1,0 +1,10 @@
+[REFACTORING — Claude in Cowork, claude-opus-5-5, 1 Dec 2026]
+Context given: bolt.new v3 source, the agentic review findings R1-R9 from bolt (exchange 5) with my accept/correct/reject decisions, AGENTS.md conventions, the content inventory (docs/content_facts.md) and my Kazakh/Russian translation corrections.
+Request (no behaviour change except where listed):
+1. Rewrite css/style.css, js/i18n.js, js/main.js, js/contact.js as readable, commented ES2017 code (no minified source, no optional chaining).
+2. js/i18n.js: split into resolveLanguage(), render(), setLanguage(), t(); switch language in place without reload, remove ?lang= with history.replaceState, English fallback + console.warn for missing keys, dispatch "languagechange" so the contact form re-translates visible errors.
+3. Generate the 6 HTML pages from one header/footer template (tools/build_pages.py) so navigation cannot drift; 404 gets the same header with absolute paths and href="/".
+4. Dictionaries: one key per line, same order in kk/ru/en; lists as separate keys (no "\n" + pre-line).
+5. Apply accepted review fixes: R1 language switcher on 404, R2 absolute home link, R3 IntersectionObserver fallback, R5 fixed host in HTTPS redirect, R6 translated language-group label, R7 remove bolt og:image; corrected R4 (focus first invalid field instead of role=alert on every error).
+6. Fix the v3 regression: fields.every(validate) only validated the first invalid field.
+7. Add tests T-17 (identical header on all pages), T-18 (in-place switch), T-19 (nested 404) and make all 19 tests pass.

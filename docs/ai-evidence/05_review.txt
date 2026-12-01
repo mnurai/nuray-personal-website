@@ -1,0 +1,3 @@
+[CODE REVIEW — do not change code]
+Act as a senior reviewer. Review the whole project against: (a) my requirements FR-01..FR-13 and NFR-01..NFR-09 (responsive, usability, WCAG 2.1 AA, privacy, security, performance <500KB, maintainability, browser compatibility, UTF-8), (b) security (XSS, mailto injection, external links, secrets, .htaccess), (c) accessibility, (d) maintainability.
+Return a numbered list of findings. For each: severity (high/medium/low), file, the problem, the evidence (code snippet) and a concrete suggested fix. Also list anything you consider fabricated or unverifiable content. Max 12 findings.

@@ -1,0 +1,17 @@
+[DEBUG] My test run of Version 1 (16 automated Playwright/axe tests: 11 pass, plus a manual test on iPhone 15 Safari) found the defects below. Fix them. Keep the existing structure and design; change only what is needed. Do not re-read files you do not change.
+1. T-01: change every internal link to relative .html paths (index.html, education.html, activities.html, projects.html, contact.html) in all pages, footer, brand logo and the 404 page.
+2. T-16: content must be visible without JS — add class "js" to <html> from a tiny inline script in <head> and only hide .reveal when html.js is present.
+3. T-07: Escape closes the mobile menu and returns focus to the menu button; clicking a nav link also closes it.
+4. T-08: on error set aria-invalid="true" and aria-describedby pointing to the error span; clear both when the field becomes valid.
+5. T-12: all target="_blank" links get rel="noopener noreferrer".
+6. M-2: wrap every localStorage call in try/catch with a safe fallback.
+7. M-5: 404.html uses absolute paths (/css/style.css, /js/...), keep .htaccess ErrorDocument.
+8. CONTENT CORRECTIONS (owner-confirmed facts; the earlier school name was wrong):
+- School: "School of Information Technology and Engineering (SITE)" — KK: "Ақпараттық технологиялар және инженерия мектебі (SITE)", RU: "Школа информационных технологий и инженерии (SITE)".
+- Achievements: 1st place, regional History of Kazakhstan olympiad (2023); IELTS 7.5; SAT 1510; UNICEF Best Volunteer of the Year 2023.
+- Extracurricular: UNICEF volunteer and mentor for new volunteers; volunteer at the Almaty Marathon. Work: assistant to the CEO at Bridge of Sales.
+- Projects: ZenFlow — my role: UI design and the Angular front-end. UMAY — I built the whole site myself (pages, news admin panel, serverless functions).
+- Future plans: graduate in 2028 and work as a business analyst, connecting business needs with IT solutions.
+- Add a one-line accurate description to each completed subject (FR-05).
+- Home page: add a short "Overview" with 4 cards (Education, Activities, Projects, Contact), each with 1-2 lines and a link (manual tester asked to see the main information on the first page).
+Update all three dictionaries (kk, ru, en) with identical keys.
