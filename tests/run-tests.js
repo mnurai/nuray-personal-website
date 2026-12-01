@@ -14,7 +14,7 @@ const label = process.argv[3] || 'run';
 const PAGES = ['index.html', 'education.html', 'activities.html', 'projects.html', 'contact.html'];
 const LANGS = ['kk', 'ru', 'en'];
 const results = [];
-const record = (id, name, pass, detail = '') => { results.push({ id, name, pass, detail }); console.log(`${pass ? 'PASS' : 'FAIL'} ${id} ${name}${detail ? ' — ' + detail : ''}`); };
+const record = (id, name, pass, detail = '') => { results.push({ id, name, pass, detail }); console.log(`${pass ? 'PASS' : 'FAIL'} ${id} ${name}${detail ? ', ' + detail : ''}`); };
 
 function serve(dir) {
   const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png' };
@@ -107,7 +107,7 @@ function serve(dir) {
       await page.setViewportSize({ width: w, height: 800 });
       for (const p of PAGES) { await page.goto(base + p + '?lang=kk'); const sw = await page.evaluate(() => document.documentElement.scrollWidth); if (sw > w) bad.push(`${p}@${w}px scrollWidth=${sw}`); }
     }
-    record('T-06', 'No horizontal scroll at 320–1920 px (Kazakh, longest text)', bad.length === 0, bad.slice(0, 4).join('; '));
+    record('T-06', 'No horizontal scroll at 320-1920 px (Kazakh, longest text)', bad.length === 0, bad.slice(0, 4).join('; '));
   }
 
   // T-07 Mobile menu button
@@ -138,19 +138,29 @@ function serve(dir) {
     record('T-08', 'Contact form shows 3 localized validation errors (and aria-invalid) in KK/RU/EN', bad.length === 0, bad.slice(0, 4).join('; '));
   }
 
-  // T-09 Contact success path builds a safe mailto link and shows status
+  // T-09 Contact success path: the exact mailto URL requested by the page is captured and decoded
   {
     await page.goto(base + 'contact.html?lang=en');
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Page.enable');
     let mailto = '';
-    await page.route('**/*', (r) => r.continue());
-    page.once('framenavigated', () => {});
-    await page.evaluate(() => { window.__nav = []; const d = Object.getOwnPropertyDescriptor(Location.prototype, 'href'); });
-    await page.fill('#name', 'Test <script>alert(1)</script>'); await page.fill('#email', 'tester@example.com'); await page.fill('#message', 'Hello & welcome?');
-    const [req] = await Promise.all([page.waitForEvent('requestfailed', { timeout: 1500 }).catch(() => null), page.click('#contact-form button[type=submit]')]);
-    mailto = req ? req.url() : '';
+    cdp.on('Page.frameRequestedNavigation', (e) => { if (/^mailto:/.test(e.url)) mailto = e.url; });
+    const name = 'Test <script>alert(1)</script>', email = 'tester@example.com', message = 'Hello & welcome? 100%';
+    await page.fill('#name', name); await page.fill('#email', email); await page.fill('#message', message);
+    await page.click('#contact-form button[type=submit]');
+    await page.waitForTimeout(500);
     const status = await page.textContent('#form-status').catch(() => '');
-    const injected = await page.evaluate(() => !!document.querySelector('#form-status script'));
-    record('T-09', 'Valid form → status message, no HTML injection, mailto to n_mukhambet@kbtu.kz', /n_mukhambet@kbtu\.kz/.test(status + mailto) && status.length > 10 && !injected, (mailto ? mailto.slice(0, 60) + '… ' : '') + 'status="' + status.slice(0, 60) + '"');
+    const injected = await page.evaluate(() => !!document.querySelector('#form-status script, #form-status *'));
+    let ok = false, detail = 'no mailto navigation captured';
+    if (mailto) {
+      const u = new URL(mailto);
+      const subject = u.searchParams.get('subject'), body = u.searchParams.get('body');
+      ok = u.protocol === 'mailto:' && u.pathname === 'n_mukhambet@kbtu.kz' && subject === 'Message from ' + name && body.startsWith(message) && body.includes(email);
+      detail = `to=${u.pathname} subject="${subject}"`;
+    }
+    ok = ok && status.length > 10 && !injected;
+    record('T-09', 'Valid form → exact mailto URL (recipient, encoded subject/body), status message, no HTML injection', ok, detail + ' status="' + status.slice(0, 40) + '"');
+    await cdp.detach();
   }
 
   // T-10 Accessibility (axe-core WCAG 2.1 A/AA) on all pages
@@ -198,8 +208,10 @@ function serve(dir) {
   {
     const bad = [];
     for (const p of PAGES) {
-      let bytes = 0; const h = (res) => res.body().then((b) => (bytes += b.length)).catch(() => {});
+      // Collect every response body and wait for all of them before summing.
+      const pending = []; const h = (res) => pending.push(res.body().then((b) => b.length).catch(() => 0));
       page.on('response', h); await page.goto(base + p, { waitUntil: 'networkidle' }); page.off('response', h);
+      const bytes = (await Promise.all(pending)).reduce((a, n) => a + n, 0);
       const cs = await page.evaluate(() => document.characterSet);
       if (bytes > 500 * 1024) bad.push(`${p}=${Math.round(bytes / 1024)}KB`);
       if (cs !== 'UTF-8') bad.push(`${p} charset=${cs}`);

@@ -1,6 +1,6 @@
 {
   "target": "../site",
-  "date": "2026-12-01T03:40:37.532Z",
+  "date": "2026-12-01T05:13:45.034Z",
   "passed": 19,
   "total": 19,
   "results": [
@@ -32,11 +32,11 @@
       "id": "T-05",
       "name": "Translation key parity and completeness (KK/RU/EN)",
       "pass": true,
-      "detail": "108 keys × 3 languages"
+      "detail": "111 keys × 3 languages"
     },
     {
       "id": "T-06",
-      "name": "No horizontal scroll at 320–1920 px (Kazakh, longest text)",
+      "name": "No horizontal scroll at 320-1920 px (Kazakh, longest text)",
       "pass": true,
       "detail": ""
     },
@@ -54,9 +54,9 @@
     },
     {
       "id": "T-09",
-      "name": "Valid form → status message, no HTML injection, mailto to n_mukhambet@kbtu.kz",
+      "name": "Valid form → exact mailto URL (recipient, encoded subject/body), status message, no HTML injection",
       "pass": true,
-      "detail": "mailto:n_mukhambet@kbtu.kz?subject=Message%20from%20Test%20%… status=\"Your email app should open now. If it does not, write direct\""
+      "detail": "to=n_mukhambet@kbtu.kz subject=\"Message from Test <script>alert(1)</script>\" status=\"Your email app should open now. If it do\""
     },
     {
       "id": "T-10",
@@ -116,7 +116,7 @@
       "id": "T-19",
       "name": "Nested missing URL → styled 404 with working Home link and language switcher",
       "pass": true,
-      "detail": "status=404 styled=true home=http://127.0.0.1:35303/ (200)"
+      "detail": "status=404 styled=true home=http://127.0.0.1:38941/ (200)"
     }
   ]
 }
