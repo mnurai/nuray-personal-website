@@ -42,7 +42,7 @@ Every text item exists in `js/i18n/kk.js`, `js/i18n/ru.js` and `js/i18n/en.js` u
 | Personal email (gmail) | Private | Not needed; university email used instead |
 | Certificates / documents (IELTS, SAT scans) | Omitted | Contain personal identifiers |
 | Assistant to the CEO at Bridge of Sales | Public | Owner chose to publish role and company name; no colleague names |
-| Names of ZenFlow teammates | Omitted from site | Other people's data; permission not requested — project shown without their names |
+| Names of ZenFlow teammates | Omitted from site | Other people's data; permission not requested, project shown without their names |
 | UMAY client repository link | Omitted | Private repository / client property |
 
 **Other people:** No photos of other people are published. Teammates are not named on the site. The UMAY project is described in general terms only.
@@ -56,10 +56,10 @@ Every text item exists in `js/i18n/kk.js`, `js/i18n/ru.js` and `js/i18n/en.js` u
 | Bias in generated text | AI text may be generic, exaggerated or gender-stereotyped; Kazakh machine translation can be unnatural. | Neutral, factual tone; author rewrote Kazakh text; no comparative claims about other people. |
 | Account security | Hosting, GitHub and email accounts could be taken over. | Unique strong passwords, 2FA on GitHub and email; no passwords in repo or submission; FTP credentials never committed. |
 | Spam via contact | Publishing an email can attract spam. | University email only; mailto form does not expose a server endpoint; no data stored. |
-| Tracking | Visitors' privacy. | No cookies, analytics or third-party scripts; only localStorage key `lang`. |
+| Tracking | Visitors' privacy. | No analytics, tracking scripts or advertising cookies from the site; only localStorage key `lang`. The hosting provider (InfinityFree) may set essential technical cookies for its security check. |
 
 ## 2.4 Contact method
 The site provides: (1) a contact form that opens the visitor's own email client addressed to **n_mukhambet@kbtu.kz** (nothing is stored or sent by the server); (2) the university email as a `mailto:` link; (3) GitHub profile **github.com/mnurai**. No phone number or personal messenger is published.
 
 ## 2.5 Privacy statement (published on Contact page, EN version)
-"This website does not use cookies, analytics or trackers. The contact form does not send or store data on a server — it only opens your own email app. Your language choice is saved in your browser (localStorage) and can be cleared at any time. I publish only information I am comfortable sharing."
+"This website itself does not use analytics, tracking scripts or advertising cookies. The hosting provider may use essential technical cookies for security purposes. The form does not send or store anything on a server, it only opens your email app. Your language choice is saved in your browser (localStorage) and can be cleared at any time. I publish only information I am comfortable sharing."

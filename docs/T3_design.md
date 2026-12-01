@@ -35,7 +35,7 @@ DESKTOP                                          MOBILE
 ## 3.3 Architecture
 - **Type:** static multi-page website (HTML5 + CSS3 + vanilla JavaScript ES2017). No framework, no build step, no backend, no database. Deployable by copying the `site/` folder to InfinityFree `htdocs/`.
 - **Pages:** each page is a semantic HTML file (`header`, `nav`, `main`, `section`, `footer`) with the same header/footer markup. English text is written in the HTML as a no-JS fallback.
-- **Content layer:** `js/i18n/en.js`, `ru.js`, `kk.js` — each defines `window.I18N.<lang> = { key: "text" }` with identical keys (content separated from presentation).
+- **Content layer:** `js/i18n/en.js`, `ru.js`, `kk.js`, each defines `window.I18N.<lang> = { key: "text" }` with identical keys (content separated from presentation).
 - **Logic layer:** `js/i18n.js` (language engine), `js/main.js` (mobile menu, active nav link, scroll animations, current year), `js/contact.js` (form validation + mailto).
 - **Presentation layer:** `css/style.css` with CSS custom properties (colours, spacing, fonts), mobile-first media queries.
 - **Server config:** `.htaccess` → force HTTPS, `ErrorDocument 404 /404.html`, UTF-8 default charset, basic security headers.
@@ -54,7 +54,7 @@ Text is inserted with `textContent` (never `innerHTML`) to avoid script injectio
 No server storage. The only client storage is `localStorage["lang"]`. Contact-form data is never stored; it is passed to the visitor's mail client via a `mailto:` URL with `encodeURIComponent`.
 
 ## 3.7 UML diagrams (editable Mermaid source in `docs/diagrams/`)
-**Sequence diagram — switching language** (`sequence-language.mmd`)
+**Sequence diagram, switching language** (`sequence-language.mmd`)
 ```mermaid
 sequenceDiagram
     actor V as Visitor

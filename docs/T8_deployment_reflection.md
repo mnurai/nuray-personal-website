@@ -5,21 +5,21 @@
 |---|---|
 | Hosting | InfinityFree free plan, account `if0_43565964` (no paid services, no custom domain) |
 | Public URL | https://nuray-mukhambet.freedev.app |
-| HTTPS | Yes — certificate active; `.freedev.app` is HSTS-preloaded; `.htaccess` redirects HTTP to the HTTPS host |
+| HTTPS | Yes, certificate active; `.freedev.app` is HSTS-preloaded; `.htaccess` redirects HTTP to the HTTPS host |
 | Upload method | InfinityFree File Manager → *Upload & Extract* of the release zip into `htdocs/` |
-| Prototype deploy | 29 Nov 2026 (bolt v1) — revealed D-01 (navigation 404) |
+| Prototype deploy | 29 Nov 2026 (bolt v1), revealed D-01 (navigation 404) |
 | Launch date | 1 Dec 2026 |
-| Release tag | `v1.0.0` |
-| Final commit | {{COMMIT}} |
+| Release tags | `v1.0.0` (first launch) and `v1.0.1` (final: fixes from the independent review, 1 Dec 2026) |
+| Final commit | the commit tagged `v1.0.1` (see GitHub releases and 04_Demo.txt) |
 | Repository | https://github.com/mnurai/nuray-personal-website |
-| bolt.new project | "Personal Website Planning" (sb1-tocwrfmf), preview https://personal-website-pla-yf6e.bolt.host |
+| bolt.new project | "Personal Website Planning", https://bolt.new/p/73308509 (internal id sb1-tocwrfmf), preview https://personal-website-pla-yf6e.bolt.host |
 
 ## 8.2 Checks on the public URL (1 Dec 2026, Chrome desktop + iPhone 15 Safari)
 - All 5 pages, CSS, 4 scripts, 3 dictionaries, photo and favicon return HTTP 200; `/no-such-page` and `/a/b/missing-page` return 404 with the styled custom page.
 - Language switching on every page (Қаз/Рус/Eng), persistence between pages, `?lang=` links; Kazakh letters render correctly; `document.characterSet = UTF-8`.
 - Contact form: localized errors in all three languages; valid input opens the mail app.
 - Navigation from every page, mobile menu on iPhone (manual test).
-- Screenshots: `docs/ai-evidence/screenshots/10_*` – `14_*`.
+- Screenshots: `docs/ai-evidence/screenshots/10_*` - `14_*`.
 
 ## 8.3 Hosting limitations
 - PHP `mail()` is disabled on the free plan → the contact form uses `mailto:` (needs a mail app on the visitor's device).
@@ -27,7 +27,7 @@
 - Free hosting has daily hit limits and no SLA; the File Manager is the only deployment path (no CI/CD).
 - Some InfinityFree default files (`index2.html`, placeholder file) remain in `htdocs/`; they are not linked from the site.
 
-## 8.4 Reflection (draft — to be reviewed and edited by the author)
+## 8.4 Reflection
 When I wrote my first prompt, I thought vibe coding would mostly be about describing the website well. The first prompt to bolt.new was long and specific: requirement IDs, the file structure, the hosting limits of InfinityFree and every fact about me. Because of this context, the first generated version already had six pages, three languages and a working contact form. However, the first version was far from "done": the JavaScript and CSS were minified on one line, subject descriptions were missing, the Kazakh text had grammatical mistakes, and the school name was wrong because I had given the AI the wrong name myself. The AI repeated my mistake confidently, which taught me that a model does not check facts it is given.
 
 The biggest lesson came from deployment. On InfinityFree every page except Home showed "Page not found", and my classmate found the same problem on his iPhone. At first I blamed the generated code and asked bolt to fix the links. Later I discovered that the links in bolt's source were correct: I had exported the code from bolt's own hosting, which rewrites `education.html` to `/education`. The defect was in my export process, not in the AI. Without testing on the real host I would never have found it.

@@ -12,9 +12,9 @@ A minimalist, three-language (Kazakh / Russian / English) personal website for *
 | Family and friends in Kazakhstan | Read about Nuray in Kazakh or Russian |
 
 ## 1.3 Scope
-**In scope:** 5 static pages (Home, Education, Activities, Projects, Contact) + 404 page; language switcher (KK/RU/EN) on every page; responsive layout (320 px – 1920 px); contact form that validates input and opens the visitor's email client; privacy statement; subtle animations; deployment to an InfinityFree subdomain with HTTPS.
+**In scope:** 5 static pages (Home, Education, Activities, Projects, Contact) + 404 page; language switcher (KK/RU/EN) on every page; responsive layout (320 px - 1920 px); contact form that validates input and opens the visitor's email client; privacy statement; subtle animations; deployment to an InfinityFree subdomain with HTTPS.
 
-**Out of scope / exclusions:** authentication and private areas (optional in brief, not implemented — no sensitive content is published); server-side database; blog/CMS; analytics/tracking cookies; custom paid domain; publishing grades, phone number, home address, student ID or documents.
+**Out of scope / exclusions:** authentication and private areas (optional in brief, not implemented, no sensitive content is published); server-side database; blog/CMS; analytics/tracking cookies; custom paid domain; publishing grades, phone number, home address, student ID or documents.
 
 ## 1.4 Constraints
 - Free tools only: bolt.new free plan (limited daily tokens), InfinityFree free hosting, GitHub free.
@@ -55,7 +55,7 @@ A minimalist, three-language (Kazakh / Russian / English) personal website for *
 | NFR-01 | Responsiveness | Layout works without horizontal scrolling from 320 px to 1920 px width. |
 | NFR-02 | Usability | Any page is reachable from any other page in ≤ 1 click; language switch in 1 click. |
 | NFR-03 | Accessibility | WCAG 2.1 AA basics: semantic landmarks, alt text, labels, visible focus, contrast ≥ 4.5:1, skip link; Lighthouse Accessibility ≥ 90. |
-| NFR-04 | Privacy | No phone, home address, grades, student ID or documents are published; no cookies or trackers. |
+| NFR-04 | Privacy | No phone, home address, grades, student ID or documents are published; the site itself sets no analytics, tracking or advertising cookies (the host may set essential security cookies). |
 | NFR-05 | Security | Site served over HTTPS; no secrets in source; form input validated and never inserted as HTML; external links use `rel="noopener noreferrer"`. |
 | NFR-06 | Performance | Total page weight < 500 KB; Lighthouse Performance ≥ 85 on mobile; images compressed; no heavy frameworks. |
 | NFR-07 | Maintainability | Translations stored in one file per language with identical keys; shared CSS variables; README + AGENTS.md describe conventions. |
@@ -74,7 +74,7 @@ A minimalist, three-language (Kazakh / Russian / English) personal website for *
 - AC-04: Given I open Education, When the page loads, Then I see KBTU, the school, Information Systems major, 3rd year (since 2024), NIS Taldykorgan and at least 6 completed subjects with descriptions.
 
 **US-04** As a recruiter, I want to see projects and skills, so that I can evaluate her experience.
-- AC-05: Given I open Projects, When I read a project card, Then I see its description, my role, technologies and — only for public repositories — a link that opens in a new tab.
+- AC-05: Given I open Projects, When I read a project card, Then I see its description, my role, technologies and, only for public repositories, a link that opens in a new tab.
 
 **US-05** As a visitor, I want to contact Nuray without her exposing private data, so that I can send her a message safely.
 - AC-06: Given I am on Contact, When I submit the form with an empty field or invalid email, Then I see an error message in the current language next to that field and nothing is sent.
@@ -94,8 +94,8 @@ A minimalist, three-language (Kazakh / Russian / English) personal website for *
 |---|---|---|---|---|
 | B-01 | Page skeleton, shared header/footer, navigation | FR-11, US-01 | Must | 1 |
 | B-02 | i18n engine + KK/RU/EN dictionaries | FR-02, FR-03, FR-13 | Must | 1 |
-| B-03 | Home, Education, Activities, Projects content | FR-01, FR-04–FR-07 | Must | 1 |
-| B-04 | Contact form with validation + mailto | FR-08–FR-10 | Must | 1 |
+| B-03 | Home, Education, Activities, Projects content | FR-01, FR-04-FR-07 | Must | 1 |
+| B-04 | Contact form with validation + mailto | FR-08-FR-10 | Must | 1 |
 | B-05 | Responsive layout + mobile menu | NFR-01, US-06 | Must | 1 |
 | B-06 | Translation review and fixes | NFR-09, US-02 | Must | 2 |
 | B-07 | Accessibility pass (skip link, focus, contrast, reduced motion) | NFR-03, US-07 | Must | 2 |
@@ -103,18 +103,18 @@ A minimalist, three-language (Kazakh / Russian / English) personal website for *
 | B-09 | Automated checks (i18n key parity, links, HTML validation) | NFR-07 | Should | 2 |
 | B-10 | Deployment to InfinityFree + HTTPS | NFR-05 | Must | 2 |
 | B-11 | Animations (fade-in on scroll) | Enhancement | Could | 2 |
-| B-12 | Authentication / private photo area | optional | Won't (this release) | — |
+| B-12 | Authentication / private photo area | optional | Won't (this release) |, |
 
-**Iteration 1 (Prototype):** B-01 – B-05 generated with bolt.new from the requirements and design.
-**Iteration 2 (Quality & Launch):** B-06 – B-11, testing, agentic review, deployment.
+**Iteration 1 (Prototype):** B-01 - B-05 generated with bolt.new from the requirements and design.
+**Iteration 2 (Quality & Launch):** B-06 - B-11, testing, agentic review, deployment.
 
-## 1.10 Teacher supervision checkpoint log
-| Checkpoint | What was presented | Change made afterwards |
-|---|---|---|
-| CP-01 Requirements | Scope, public/private classification, stories, backlog | Authentication moved to "Won't" (no sensitive content needs protection); student ID removed from public content |
-| CP-02 Design | Sitemap, wireframes, UML, i18n plan | Chose a single i18n dictionary per language instead of three copies of every HTML page (maintainability) |
-| CP-03 Prototype | First bolt.new version, repo structure | Kazakh translations rewritten manually; mobile menu made keyboard-accessible |
-| CP-04 Quality | Traceability, tests, agentic review | Applied accepted review fixes, added `.htaccess` HTTPS redirect and 404 |
-| CP-05 Launch | Public URL, evidence, reflection | Release tagged `v1.0.0` |
+## 1.10 Supervision checkpoints
+The assignment defines five supervision checkpoints. The teacher informed the class that formal checkpoint feedback would not be given, so each checkpoint was carried out as a self-review against the checkpoint's criteria before moving to the next stage. The table records what was reviewed and what changed as a result.
 
-*(Note for the author: update this table with the teacher's actual comments at each checkpoint.)*
+| Checkpoint | Date | Reviewed (criteria from the assignment) | Findings and changes made afterwards |
+|---|---|---|---|
+| CP-01 Requirements approval | 29 Nov 2026 | Scope, public/private content, user stories, acceptance criteria, backlog | Authentication moved to "Won't" (no sensitive content to protect); student ID, phone, address and grades classified as omitted; ZenFlow teammates not named on the site |
+| CP-02 Design approval | 29 Nov 2026 | Sitemap, wireframes, UML, architecture, multilingual plan | Chose one dictionary per language instead of three copies of every page (DD-01); plain HTML/CSS/JS instead of bolt's default React setup (DD-02); mailto form because PHP mail() is disabled (DD-03) |
+| CP-03 Prototype review | 29-30 Nov 2026 | First deployed version, repository structure, identified risks | Prototype on InfinityFree showed 404 on all pages except Home (D-01), confirmed by the manual tester; 11/16 automated tests; Kazakh text and school name marked for correction; overview section and more detailed content planned from tester feedback |
+| CP-04 Quality review | 1 Dec 2026 | Traceability, executed tests, defects, agentic review, corrections | Debugging exchange (v3, 15/16), agentic review (6 accepted, 2 corrected, 1 rejected), regression D-07 fixed, refactoring, 19/19 tests, traceability table completed |
+| CP-05 Launch review | 1 Dec 2026 | Public URL, final evidence, reflection | Deployed and checked on the public URL; second manual test passed; independent AI review led to release v1.0.1 (translated logo label, translated email text, stronger tests, precise privacy statement) |
