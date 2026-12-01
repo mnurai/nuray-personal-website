@@ -19,5 +19,15 @@ RewriteRule ^ https://nuray-mukhambet.freedev.app%{REQUEST_URI} [R=301,L]
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
+# Always revalidate pages, scripts and styles so visitors get the latest release
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(jpg|svg)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
 # No directory listings
 Options -Indexes
