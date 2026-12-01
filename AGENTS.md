@@ -1,4 +1,4 @@
-# AGENTS.md — instructions for AI coding agents
+# AGENTS.md, instructions for AI coding agents
 
 This file tells any AI assistant (bolt.new, Claude, Copilot, …) how to work on this repository.
 
@@ -34,7 +34,7 @@ tools/build_pages.py                   generates all pages from one header/foote
 ## Conventions
 - **Content never lives in JS logic or CSS.** Every visible string has a key in all three dictionaries; keys are identical across `kk.js`, `ru.js`, `en.js`. HTML keeps the English text as no-JS fallback.
 - Mark translatable elements with `data-i18n="section.key"`; attributes with `data-i18n-attr="attr:key"` (space-separated pairs).
-- Insert text only with `textContent` / `setAttribute` — never `innerHTML` with dictionary or user data.
+- Insert text only with `textContent` / `setAttribute`, never `innerHTML` with dictionary or user data.
 - Internal links are **relative with `.html`** (`education.html`), because Apache on InfinityFree has no extensionless rewrites.
 - External links: `target="_blank" rel="noopener noreferrer"`.
 - Readable, commented code (no minified source). 2-space indent. ES2017, no dependencies.
@@ -42,4 +42,4 @@ tools/build_pages.py                   generates all pages from one header/foote
 - Do not invent facts. Only facts listed in `docs/content_facts.md` / `docs/T2_content_privacy.md` may be published. Never publish phone, address, student ID, grades or documents.
 
 ## Acceptance criteria (must stay green)
-AC-01 … AC-10 in `docs/T1_requirements.md`. Run `tests/run-tests.js` — all tests must pass before a commit to `main`.
+AC-01 … AC-10 in `docs/T1_requirements.md`. Run `tests/run-tests.js`, all tests must pass before a commit to `main`.

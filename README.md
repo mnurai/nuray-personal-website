@@ -1,17 +1,17 @@
-# Nuray Mukhambet — personal website (TSIS #01)
+# Nuray Mukhambet: personal website (TSIS #01)
 
 Minimalist, trilingual (**Қазақша / Русский / English**) personal website of Nuray Mukhambet, 3rd-year Information Systems student at KBTU. Built through a documented vibe-coding workflow for the KBTU *Software Engineering* course, TSIS #01.
 
 - **Live site:** https://nuray-mukhambet.freedev.app (InfinityFree, HTTPS)
-- **Vibe-coding platform:** bolt.new — project "Personal Website Planning" (preview: https://personal-website-pla-yf6e.bolt.host)
-- **Release:** `v1.0.0`
+- **Vibe-coding platform:** bolt.new, project "Personal Website Planning": https://bolt.new/p/73308509 (preview: https://personal-website-pla-yf6e.bolt.host)
+- **Release:** `v1.0.1`
 
 ## Features
 - 5 pages (Home with overview and future plans, Education, Activities, Projects, Contact) + custom 404
 - Language switch on every page, in place (no reload), remembered in `localStorage`, shareable `?lang=kk|ru|en`
-- Translated titles, meta descriptions, `aria-label`s, `alt` text and validation messages (108 keys × 3 languages)
-- Responsive 320–1920 px, accessible (skip link, focus styles, labelled controls, WCAG 2.1 AA — 0 axe-core violations), works without JavaScript, respects reduced motion
-- Contact form with localized validation that opens the visitor's mail app — no server, no cookies, no trackers
+- Translated titles, meta descriptions, `aria-label`s, `alt` text and validation messages (111 keys × 3 languages)
+- Responsive 320-1920 px, accessible (skip link, focus styles, labelled controls, WCAG 2.1 AA, 0 axe-core violations), works without JavaScript, respects reduced motion
+- Contact form with localized validation that opens the visitor's mail app, no server; the site sets no analytics, tracking or advertising cookies
 
 ## Structure
 ```
@@ -45,9 +45,9 @@ cd tests && npm install && npx playwright install chromium && node run-tests.js 
 Zip everything except `docs/`, `tests/`, `tools/`, `package.json`, `*.md`, `LICENSE`, then InfinityFree → File Manager → `htdocs` → *Upload & Extract*. Check the public URL afterwards (all pages, three languages, form, 404).
 
 ## Development history
-1. bolt.new v1 (first usable output) — commits "Initial bolt.new version …". Note: the v1 HTML was exported from bolt.host, which rewrote links to extensionless URLs (`/education`); this caused 404s on InfinityFree (defect D-01).
+1. bolt.new v1 (first usable output), commits "Initial bolt.new version …". Note: the v1 HTML was exported from bolt.host, which rewrote links to extensionless URLs (`/education`); this caused 404s on InfinityFree (defect D-01).
 2. Docs, diagrams, wireframes, tests, AI evidence.
-3. bolt.new v3 (debugging exchange) — fixes for failed tests and confirmed content.
+3. bolt.new v3 (debugging exchange), fixes for failed tests and confirmed content.
 4. Refactoring + agentic-review fixes + author translation review → `v1.0.0`.
 
 ## Licence
