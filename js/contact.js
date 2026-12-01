@@ -1,5 +1,5 @@
 /*
- * contact.js — contact form validation and mailto hand-off.
+ * contact.js, contact form validation and mailto hand-off.
  * Nothing is sent to or stored on a server: a valid form opens the visitor's
  * own email app. All values are URL-encoded; nothing is inserted as HTML.
  */
@@ -73,8 +73,8 @@
       var name = document.getElementById('name').value.trim();
       var email = document.getElementById('email').value.trim();
       var message = document.getElementById('message').value.trim();
-      var subject = encodeURIComponent('Message from ' + name);
-      var body = encodeURIComponent(message + '\n\nFrom: ' + name + ' (' + email + ')');
+      var subject = encodeURIComponent(t('contact.mailSubject') + ' ' + name);
+      var body = encodeURIComponent(message + '\n\n' + t('contact.mailFrom') + ' ' + name + ' (' + email + ')');
 
       status.setAttribute('data-status-key', 'contact.success');
       status.textContent = t('contact.success');

@@ -1,5 +1,5 @@
 /*
- * i18n.js — language engine (Kazakh / Russian / English).
+ * i18n.js, language engine (Kazakh / Russian / English).
  *
  * Content lives in js/i18n/{kk,ru,en}.js as window.I18N.<lang> = { nested keys }.
  * Elements opt in with:
@@ -17,7 +17,7 @@
   var STORAGE_KEY = 'lang';
   var current = FALLBACK;
 
-  // localStorage can throw (private mode, blocked storage) — never let it break the page.
+  // localStorage can throw (private mode, blocked storage), never let it break the page.
   function readStored() {
     try {
       return window.localStorage.getItem(STORAGE_KEY);

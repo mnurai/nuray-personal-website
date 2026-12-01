@@ -1,5 +1,5 @@
 /*
- * main.js — mobile menu, active navigation link, reveal animation, footer year.
+ * main.js, mobile menu, active navigation link, reveal animation, footer year.
  * Plain ES2017 (no optional chaining) so older mobile browsers can parse it.
  */
 (function () {
