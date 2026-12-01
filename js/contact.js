@@ -1,1 +1,95 @@
-document.addEventListener('DOMContentLoaded',()=>{const form=document.querySelector('#contact-form');if(!form)return;const fields=['name','email','message'];const validateField=(field)=>{const input=document.querySelector(`#${field}`);const error=document.querySelector(`[data-error="${field}"]`);const value=input.value.trim();const invalid=!value||(field==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value));error.textContent=invalid?window.t(`contact.errors.${field}`):'';if(invalid){input.setAttribute('aria-invalid','true');input.setAttribute('aria-describedby',`${field}-error`)}else{input.removeAttribute('aria-invalid');input.removeAttribute('aria-describedby')}return !invalid};fields.forEach((field)=>document.querySelector(`#${field}`).addEventListener('input',()=>validateField(field)));form.addEventListener('submit',(event)=>{event.preventDefault();if(!fields.every(validateField))return;const values=new FormData(form);const name=String(values.get('name')).trim();const email=String(values.get('email')).trim();const message=String(values.get('message')).trim();const subject=encodeURIComponent(`Message from ${name}`);const body=encodeURIComponent(`${message}\n\nFrom: ${name} (${email})`);window.location.href=`mailto:n_mukhambet@kbtu.kz?subject=${subject}&body=${body}`;document.querySelector('#form-status').textContent=window.t('contact.success')});});
+/*
+ * contact.js — contact form validation and mailto hand-off.
+ * Nothing is sent to or stored on a server: a valid form opens the visitor's
+ * own email app. All values are URL-encoded; nothing is inserted as HTML.
+ */
+(function () {
+  'use strict';
+
+  var RECIPIENT = 'n_mukhambet@kbtu.kz';
+  var FIELDS = ['name', 'email', 'message'];
+  var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var MAX_LENGTH = { name: 100, email: 254, message: 2000 };
+
+  function t(key) {
+    return window.I18n ? window.I18n.t(key) : '';
+  }
+
+  // Returns the error key for a field, or '' when the value is valid.
+  function errorFor(field, value) {
+    if (!value) return 'contact.errors.' + field;
+    if (field === 'email' && !EMAIL_PATTERN.test(value)) return 'contact.errors.email';
+    if (value.length > MAX_LENGTH[field]) return 'contact.errors.tooLong';
+    return '';
+  }
+
+  function showResult(field, errorKey) {
+    var input = document.getElementById(field);
+    var message = document.getElementById(field + '-error');
+    message.setAttribute('data-error-key', errorKey);
+    message.textContent = errorKey ? t(errorKey) : '';
+    if (errorKey) {
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', field + '-error');
+    } else {
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+    }
+  }
+
+  function validate(field) {
+    var value = document.getElementById(field).value.trim();
+    var errorKey = errorFor(field, value);
+    showResult(field, errorKey);
+    return errorKey === '';
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var form = document.getElementById('contact-form');
+    if (!form) return;
+    var status = document.getElementById('form-status');
+
+    // Re-check a field while the visitor fixes it.
+    FIELDS.forEach(function (field) {
+      document.getElementById(field).addEventListener('input', function () {
+        if (this.hasAttribute('aria-invalid')) validate(field);
+      });
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      // Validate every field (map, not every(), so all errors are shown at once).
+      var results = FIELDS.map(validate);
+      var firstInvalid = FIELDS[results.indexOf(false)];
+      if (firstInvalid) {
+        status.removeAttribute('data-status-key');
+        status.textContent = '';
+        // Focus moves to the first problem; its error is read via aria-describedby.
+        document.getElementById(firstInvalid).focus();
+        return;
+      }
+
+      var name = document.getElementById('name').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var message = document.getElementById('message').value.trim();
+      var subject = encodeURIComponent('Message from ' + name);
+      var body = encodeURIComponent(message + '\n\nFrom: ' + name + ' (' + email + ')');
+
+      status.setAttribute('data-status-key', 'contact.success');
+      status.textContent = t('contact.success');
+      window.location.href = 'mailto:' + RECIPIENT + '?subject=' + subject + '&body=' + body;
+    });
+
+    // Translate visible messages when the language changes.
+    document.addEventListener('languagechange', function () {
+      FIELDS.forEach(function (field) {
+        var message = document.getElementById(field + '-error');
+        var key = message.getAttribute('data-error-key');
+        if (key) message.textContent = t(key);
+      });
+      var statusKey = status.getAttribute('data-status-key');
+      if (statusKey) status.textContent = t(statusKey);
+    });
+  });
+})();
