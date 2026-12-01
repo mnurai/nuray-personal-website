@@ -1,0 +1,12 @@
+# Confirmed content facts (source: owner, 2026-11-29/30)
+- Nuray Mukhambet / Нурай Мухамбет / Нұрай Мухамбет
+- KBTU, School of Information Technology and Engineering (SITE); major Information Systems; 3rd year; since 2024; graduation 2028
+- High school: NIS Taldykorgan
+- Subjects: Programming Principles, Calculus, Discrete Mathematics, Databases, OOP, Computer Architecture
+- Hobbies: reading, yoga, pilates
+- Achievements: Regional History of Kazakhstan olympiad — 1st place (2023); IELTS 7.5; SAT 1510; UNICEF Best Volunteer of the Year 2023
+- Extracurricular: UNICEF volunteer and mentor for volunteers; Almaty Marathon volunteer
+- Work: Assistant to the CEO, Bridge of Sales
+- Projects: ZenFlow (team; her role: UI design + Angular front-end; Angular 17 + Django REST, JWT); UMAY website for a medical company (built entirely by her: pages, news admin panel, serverless functions; private repo); this site
+- Plans: business analyst after graduating in 2028
+- Contact: n_mukhambet@kbtu.kz, github.com/mnurai

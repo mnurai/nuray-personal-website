@@ -13,10 +13,10 @@ Every text item exists in `js/i18n/kk.js`, `js/i18n/ru.js` and `js/i18n/en.js` u
 | Education | NIS Taldykorgan | ✔ | ✔ | ✔ | Author |
 | Education | 6 completed subjects + descriptions | ✔ | ✔ | ✔ | Author (descriptions based on course content) |
 | Activities | Hobbies: reading, yoga, pilates | ✔ | ✔ | ✔ | Author |
-| Activities | Achievements: History of Kazakhstan olympiads, IELTS 7.5, SAT 1510 | ✔ | ✔ | ✔ | Author (certificates are NOT published) |
-| Activities | Volunteering, work as an assistant | ✔ | ✔ | ✔ | Author |
-| Projects | ZenFlow (team project, public repo link) | ✔ | ✔ | ✔ | Author + teammates (public README) |
-| Projects | UMAY website (client project, private repo → no link) | ✔ | ✔ | ✔ | Author |
+| Activities | Achievements: 1st place, regional History of Kazakhstan olympiad (2023), IELTS 7.5, SAT 1510, UNICEF Best Volunteer of the Year 2023 | ✔ | ✔ | ✔ | Author (certificates are NOT published) |
+| Activities | Volunteering at UNICEF (Best Volunteer of the Year 2023, mentor for volunteers), Almaty Marathon volunteer; assistant to the CEO at Bridge of Sales | ✔ | ✔ | ✔ | Author |
+| Projects | ZenFlow (team project; author's role: UI design and Angular front-end; public repo link) | ✔ | ✔ | ✔ | Author + teammates (public README) |
+| Projects | UMAY website (client project built entirely by the author; private repo → no link) | ✔ | ✔ | ✔ | Author |
 | Projects | This personal website (public repo link) | ✔ | ✔ | ✔ | Author |
 | Contact | Form labels, placeholders, validation & success messages | ✔ | ✔ | ✔ | Author |
 | Contact | Privacy statement | ✔ | ✔ | ✔ | Author |
@@ -33,7 +33,7 @@ Every text item exists in `js/i18n/kk.js`, `js/i18n/ru.js` and `js/i18n/en.js` u
 | Previous high school (NIS Taldykorgan) | Public | Required content; city level only |
 | Completed subjects | Public | Required content (no grades) |
 | IELTS 7.5, SAT 1510 | Public | Owner chose to publish; test scores, not university grades |
-| History of Kazakhstan olympiads | Public | Achievement (no certificate scans) |
+| Regional History of Kazakhstan olympiad, 1st place, 2023 | Public | Achievement (no certificate scans) |
 | University email n_mukhambet@kbtu.kz | Public | Professional contact channel |
 | GitHub username `mnurai` | Public | Professional link |
 | Student ID number | Omitted | Private identifier |
@@ -41,7 +41,7 @@ Every text item exists in `js/i18n/kk.js`, `js/i18n/ru.js` and `js/i18n/en.js` u
 | GPA and course grades | Omitted | Forbidden by brief |
 | Personal email (gmail) | Private | Not needed; university email used instead |
 | Certificates / documents (IELTS, SAT scans) | Omitted | Contain personal identifiers |
-| Employer name of assistant job | Omitted | Not necessary; avoids exposing third party |
+| Assistant to the CEO at Bridge of Sales | Public | Owner chose to publish role and company name; no colleague names |
 | Names of ZenFlow teammates | Omitted from site | Other people's data; permission not requested — project shown without their names |
 | UMAY client repository link | Omitted | Private repository / client property |
 

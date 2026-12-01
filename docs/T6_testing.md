@@ -1,0 +1,86 @@
+# T6. Testing, security and quality
+
+## 6.1 Test approach
+- **Automated:** `tests/run-tests.js` (Playwright/Chromium + axe-core 4.10) — 19 tests, run against an Apache-like static server (no extensionless rewrites, custom 404) so results match InfinityFree. HTML validated with `html-validate` (recommended rules), JS syntax with `node --check`.
+- **Deployed-site checks:** executed in Chrome on https://nuray-mukhambet.freedev.app (status of every page/asset, language switching, form validation, nested 404, HTTPS, UTF-8, Kazakh characters) — screenshots in `docs/ai-evidence/screenshots/1x_*`.
+- **Manual user testing:** classmate Kairat Daniyarbekov, iPhone 15 / Safari, 9-step checklist, two rounds (prototype and final).
+- **Browser compatibility:** Chromium (automated), Chrome desktop (deployed), Safari iOS (manual tester). Firefox/WebKit engines were not available in the test environment — recorded as a limitation.
+
+## 6.2 Test results across releases
+| ID | Test | v1 (bolt) | v3 (bolt debug) | Final (local) | Final (deployed) |
+|---|---|---|---|---|---|
+| T-01 | Navigation links resolve on every page | FAIL (/education 404) | PASS | PASS | PASS (all 5 pages + 9 assets = 200) |
+| T-02 | Language switch on all pages updates lang/title/aria-pressed | PASS | PASS | PASS | PASS (Рус on Education, screenshot 11) |
+| T-03 | Language persists between pages | PASS | PASS | PASS | PASS |
+| T-04 | `?lang=ru` selects Russian | PASS | PASS | PASS | PASS |
+| T-05 | Key parity KK/RU/EN, no empty/undefined keys | PASS (78 keys) | PASS | PASS (108 keys) | n/a (static) |
+| T-06 | No horizontal scroll 320–1920 px (Kazakh) | PASS | PASS | PASS | PASS (manual, iPhone) |
+| T-07 | Mobile menu: hidden, opens (aria-expanded), Escape closes | FAIL (Escape) | PASS | PASS | PASS (manual) |
+| T-08 | 3 localized validation errors + aria-invalid in KK/RU/EN | FAIL (no aria-invalid) | FAIL (only first field validated — regression) | PASS | PASS (screenshot 12) |
+| T-09 | Valid form → status message, mailto, no HTML injection | PASS | PASS | PASS | PASS |
+| T-10 | axe-core WCAG 2.1 A/AA: 0 violations on 6 pages | PASS | PASS | PASS | — |
+| T-11 | Skip link is first focus target, visible focus | PASS | PASS | PASS | — |
+| T-12 | `rel="noopener noreferrer"`, all images have alt | FAIL (no noreferrer) | PASS | PASS | — |
+| T-13 | Unknown URL → HTTP 404 custom page | PASS | PASS | PASS | PASS |
+| T-14 | Page < 500 KB, UTF-8, no JS errors | PASS | PASS | PASS (max ≈ 150 KB) | PASS (UTF-8) |
+| T-15 | prefers-reduced-motion shows content | PASS | PASS | PASS | — |
+| T-16 | Content visible without JavaScript | FAIL (opacity 0) | PASS | PASS | — |
+| T-17 | Header/nav/footer identical on all pages | — | — | PASS | — |
+| T-18 | In-place language switch (no reload, scroll kept, clean URL) | — | — | PASS | PASS |
+| T-19 | Nested missing URL → styled 404, working Home link, language switcher | — | FAIL (relative link) | PASS | PASS (screenshot 13) |
+| **Total** | | **11/16** | **15/16 (+T-19 fail)** | **19/19** | all executed checks pass |
+
+Additional automated checks (final): `html-validate` 0 errors on 6 pages; `node --check` OK for 7 JS files.
+
+## 6.3 Requirements traceability
+| AC | Requirement(s) | Tests | Result |
+|---|---|---|---|
+| AC-01 Home shows name, photo + alt, intro, links | FR-01 | T-01, T-12, manual MT-01/02 | Pass |
+| AC-02 Switch language changes all text, title, lang | FR-02, FR-13 | T-02, T-05, T-18 | Pass |
+| AC-03 Language remembered across pages/reloads | FR-03 | T-03, T-04 | Pass |
+| AC-04 Education shows KBTU, SITE, major, year, NIS, ≥6 subjects with descriptions | FR-04, FR-05 | T-05 (keys), manual content check vs content inventory | Pass (after v3 + author fixes) |
+| AC-05 Projects show description, role, tech, safe links in new tab | FR-07, NFR-05 | T-12, manual | Pass |
+| AC-06 Invalid form → localized error, nothing sent | FR-08 | T-08 | Pass |
+| AC-07 Valid form → mail app to n_mukhambet@kbtu.kz + confirmation | FR-09, FR-10 | T-09 | Pass |
+| AC-08 375 px: no horizontal scroll, menu button, readable | NFR-01, FR-11 | T-06, T-07, manual (iPhone 15) | Pass |
+| AC-09 Keyboard: skip link, visible focus, labelled controls | NFR-03 | T-10, T-11 | Pass |
+| AC-10 Unknown URL → helpful 404 | FR-12 | T-13, T-19 | Pass |
+| — | NFR-04 Privacy | content check against T2 classification | Pass |
+| — | NFR-06 Performance | T-14 | Pass |
+| — | NFR-07 Maintainability | T-05, T-17, readable code | Pass |
+| — | NFR-08 Compatibility / reduced motion | T-15, T-16, manual Safari | Pass (Chromium + Safari only) |
+| — | NFR-09 Encoding | T-14, deployed screenshots | Pass |
+
+## 6.4 Defect log
+| ID | Found by | Description | Root cause | Fix | Verified |
+|---|---|---|---|---|---|
+| D-01 | T-01, deployed check, manual MT-01 | All pages except Home → 404 on InfinityFree | Code exported from bolt.host whose Netlify "pretty URLs" rewrote links to `/education` | Export unmodified source; `.html` links | T-01 local + deployed |
+| D-02 | T-16 | Content invisible without JS | `.reveal{opacity:0}` always applied | Hide only under `html.js` | T-16 |
+| D-03 | T-07 | Escape does not close menu | Missing handler | keydown handler, focus returns to button | T-07 |
+| D-04 | T-08 | No aria-invalid/aria-describedby | Missing attributes | Added | T-08 |
+| D-05 | T-12 | `noreferrer` missing | Generated as `rel="noopener"` | Added | T-12 |
+| D-06 | Author review | localStorage without try/catch | — | Wrapped | Code review |
+| D-07 | T-08 (v3) | Only first invalid field shows error | `fields.every(validate)` short-circuits (regression introduced by AI fix) | `FIELDS.map(validate)` | T-08 |
+| D-08 | Agentic review R2, T-19 | 404 Home link relative → broken on nested URLs | bolt kept it relative in v3 | `href="/"`, absolute assets in 404 | T-19 local + deployed |
+| D-09 | Agentic review R1 | 404 page had no language switcher / navigation | — | Shared header added | T-19 |
+| D-10 | Deployed check | Browser served old cached JS after redeploy | No cache headers | `Cache-Control: no-cache` for html/css/js | Hard reload + headers |
+| D-11 | Author review | Wrong school name, Kazakh grammar errors | AI repeated input / machine translation | Corrected (T5) | Manual |
+| D-12 | bolt Publish | Preview and publish failed (no package.json) | Generator omitted it | Added preview/build script (dev only) | bolt publish OK |
+
+## 6.5 Manual user testing
+**Round 1 — prototype v1 (30 Nov 2026), Kairat Daniyarbekov, iPhone 15 / Safari:** (1) every page except Home showed "not found" → D-01; (2) suggested putting all information on the Home page with scroll buttons → partly accepted: Home now has an overview with 4 section cards (pages kept separate for per-page titles and languages); (3) asked for more detailed information → subject descriptions, roles in projects, olympiad level, UNICEF details added.
+
+**Round 2 — final release:** *(to be completed with the tester's feedback; see `docs/ai-evidence/manual_test_02_kairat.md`)*.
+
+## 6.6 Security and dependability review
+| Area | Status |
+|---|---|
+| HTTPS | Served over HTTPS (freedev.app is on the HSTS preload list; `.htaccess` also redirects HTTP → `https://nuray-mukhambet.freedev.app`, using a fixed host instead of the Host header — review R5) |
+| Input validation | Required fields, email pattern, max lengths (100/254/2000), client-side only — acceptable because no data reaches a server; values URL-encoded into `mailto:` |
+| XSS | All text inserted with `textContent`/`setAttribute`; no `innerHTML`, no `eval`; T-09 injects `<script>` into the name field without effect |
+| Secrets | None in the repository (no keys, no FTP credentials); hosting password never committed or submitted |
+| Authentication | Not implemented (no protected content) — no attack surface |
+| Headers | `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN`, `Permissions-Policy`, `Options -Indexes` |
+| Graceful failure | No-JS → English content and visible navigation; blocked localStorage → language not remembered but site works; missing translation key → English fallback + console warning; old browsers without IntersectionObserver → content shown immediately; unknown URL → styled 404 |
+| Backup | Source in GitHub (public) + bolt.new project + release zip `site-v1.0.0.zip` in the submission |
+| Privacy | No cookies, analytics or third-party scripts; only `localStorage["lang"]` |
