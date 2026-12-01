@@ -33,7 +33,7 @@ def header(absolute=False):
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="{p}index.html" aria-label="Nuray Mukhambet — home">NM</a>
+      <a class="brand" href="{p}index.html" aria-label="Nuray Mukhambet, home page" data-i18n-attr="aria-label:nav.brand">NM</a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-i18n-attr="aria-label:nav.menu">&#9776;</button>
       <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
 {nav}
@@ -102,7 +102,7 @@ pages['index.html'] = head('home', 'Nuray Mukhambet | Information Systems studen
 
 subjects = [('programming', 'Programming Principles', 'First programming course: variables, control flow, functions and basic algorithms.'),
             ('calculus', 'Calculus', 'Limits, derivatives and integrals of functions of one variable.'),
-            ('discrete', 'Discrete Mathematics', 'Logic, sets, combinatorics and graphs — the mathematics behind computing.'),
+            ('discrete', 'Discrete Mathematics', 'Logic, sets, combinatorics and graphs: the mathematics behind computing.'),
             ('databases', 'Databases', 'Relational data modelling, SQL queries and database design.'),
             ('oop', 'Object-Oriented Programming', 'Classes, objects, inheritance and polymorphism for structuring software.'),
             ('architecture', 'Computer Architecture', 'How processors, memory and input/output devices work at the hardware level.')]
@@ -113,7 +113,7 @@ pages['education.html'] = head('education', 'Education | Nuray Mukhambet', 'Educ
       <h1 data-i18n="education.title">Education</h1>
 
       <div class="card">
-        <h2 data-i18n="education.kbtu">KBTU — Kazakh-British Technical University</h2>
+        <h2 data-i18n="education.kbtu">KBTU (Kazakh-British Technical University)</h2>
         <p data-i18n="education.kbtuDetail">School of Information Technology and Engineering (SITE) · Information Systems · 3rd year · studying since 2024</p>
       </div>
 
@@ -174,7 +174,7 @@ pages['projects.html'] = head('projects', 'Projects | Nuray Mukhambet', 'Project
           <p data-i18n="projects.umay">Website for a medical company with a news section managed through an admin panel.</p>
           <p class="stack">HTML · CSS · JavaScript · Serverless functions</p>
           <p data-i18n="projects.umayRole">I built the whole site myself: pages, news admin panel and serverless functions.</p>
-          <p class="muted" data-i18n="projects.private">Private client repository — no public link</p>
+          <p class="muted" data-i18n="projects.private">Private client repository, no public link</p>
         </article>
 
         <article class="project card">
@@ -220,7 +220,7 @@ pages['contact.html'] = head('contact', 'Contact | Nuray Mukhambet', 'Contact Nu
 
     <section class="privacy reveal" aria-labelledby="privacy-title">
       <h2 id="privacy-title" data-i18n="contact.privacyTitle">Privacy</h2>
-      <p data-i18n="contact.privacy">This website uses no cookies, analytics or trackers. The form does not send or store anything on a server — it only opens your email app. Your language choice is saved in your browser (localStorage). I publish only information I am comfortable sharing.</p>
+      <p data-i18n="contact.privacy">This website itself does not use analytics, tracking scripts or advertising cookies. The hosting provider may use essential technical cookies for security purposes. The form does not send or store anything on a server, it only opens your email app. Your language choice is saved in your browser (localStorage). I publish only information I am comfortable sharing.</p>
     </section>
   </main>
 ''' + footer()
