@@ -18,4 +18,4 @@
 | MT-02 | Single page with scroll-to-section navigation | Design suggestion | The navigation was broken by MT-01, not by the multi-page structure. Multi-page design was approved at CP-02 (separate titles/meta per page and language, FR-13; smaller pages). | **Partly accepted**: keep 5 pages, but the Home page gets short summary cards for every section with links, so the main information is visible from the first page. |
 | MT-03 | Content not detailed enough | Content defect | FR-05 required a one-line description for each subject; bolt omitted them. Activities and projects were also very short. | **Accept**: add subject descriptions, more detail on projects (role, features), activities — only true facts confirmed by the owner. |
 
-Re-test after fixes: planned with the same tester on the final deployment (manual test #2).
+Re-test after fixes: done on 1 Dec 2026 with the same tester and device, all 9 steps passed (see manual_test_02_kairat.md).

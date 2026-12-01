@@ -1,0 +1,1729 @@
+Claude in Cowork (claude-opus-5-5), 1 Dec 2026. Complete transcript of the refactoring exchange: every message, tool call (with full file contents) and tool result, in order. Internal reasoning is not included. (Later edits in v1.0.1 are listed in 03_AI_Evidence, exchange 7.)
+
+CLAUDE (tool Write -> /home/claude/tsis/site/css/style.css):
+/* ==========================================================================
+   Nuray Mukhambet — personal website
+   Mobile-first stylesheet. All colours and spacing live in :root variables.
+   ========================================================================== */
+
+:root {
+  --ink: #17212b;          /* main text            */
+  --muted: #5d6872;        /* secondary text (5.9:1 on white) */
+  --line: #dce3e8;         /* borders              */
+  --accent: #176b87;       /* accent (5.6:1)       */
+  --accent-dark: #0d4d63;  /* links, buttons       */
+  --focus: #e1a82b;        /* keyboard focus ring  */
+  --danger: #a33232;       /* validation errors    */
+  --white: #fff;
+  --radius: 2px;
+  --header-h: 72px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--white);
+  font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+  color: var(--accent-dark);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Layout helpers ---------- */
+
+.container {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -50px;
+  z-index: 10;
+  padding: 8px 16px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- Header and navigation ---------- */
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--header-h);
+}
+
+.brand {
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.menu-button {
+  margin-left: auto;
+  padding: 6px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.site-nav {
+  display: none;
+  position: absolute;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.site-nav.open {
+  display: flex;
+}
+
+/* Without JavaScript the menu button cannot work, so show the links. */
+html:not(.js) .site-nav {
+  display: flex;
+  position: static;
+  flex-direction: row;
+  flex-wrap: wrap;
+  padding: 0;
+  border: 0;
+}
+
+html:not(.js) .menu-button {
+  display: none;
+}
+
+.site-nav a {
+  color: var(--muted);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.site-nav a[aria-current="page"] {
+  font-weight: 700;
+}
+
+.languages {
+  display: flex;
+  gap: 4px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+
+.languages button {
+  padding: 6px 5px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.languages button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ---------- Typography ---------- */
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero h1,
+.page-content h1,
+.error-page h1 {
+  margin: 8px 0 20px;
+  font-size: clamp(38px, 7vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.section h2,
+.page-content h2 {
+  margin: 10px 0 18px;
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.2;
+}
+
+.lead {
+  font-size: clamp(20px, 2.5vw, 27px);
+  line-height: 1.35;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Home ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 64px 0 72px;
+}
+
+.hero-copy > p:not(.eyebrow),
+.section p {
+  max-width: 600px;
+}
+
+.portrait {
+  width: min(100%, 360px);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.section {
+  padding-bottom: 96px;
+}
+
+.card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.overview-grid,
+.grid-3,
+.projects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 32px 0 72px;
+}
+
+.overview-grid h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+
+.overview-grid p {
+  margin: 0;
+}
+
+/* ---------- Inner pages ---------- */
+
+.page-content {
+  padding: 64px 0 120px;
+}
+
+.page-content > section {
+  max-width: 900px;
+}
+
+.page-content .card {
+  margin: 24px 0;
+}
+
+.grid-3 .card,
+.overview-grid .card {
+  margin: 0;
+}
+
+.plain-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.plain-list li + li {
+  margin-top: 6px;
+}
+
+.subject-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 32px 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.subject-list li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.subject-list strong,
+.subject-list span {
+  display: block;
+}
+
+.subject-list span {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+}
+
+.project h2 {
+  margin-top: 8px;
+}
+
+.project-number {
+  margin: 0;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.project .stack {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.project .text-link {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.skills {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 20px;
+  line-height: 2;
+}
+
+/* ---------- Contact ---------- */
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+.contact-layout label {
+  display: block;
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.contact-layout input,
+.contact-layout textarea {
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 12px;
+  border: 1px solid #aebac2;
+  border-radius: var(--radius);
+  background: var(--white);
+  font: inherit;
+}
+
+.contact-layout textarea {
+  resize: vertical;
+}
+
+[aria-invalid="true"] {
+  border-color: var(--danger) !important;
+}
+
+.field-error {
+  display: block;
+  min-height: 22px;
+  color: var(--danger);
+  font-size: 13px;
+}
+
+.button {
+  margin-top: 8px;
+  padding: 13px 18px;
+  border: 0;
+  background: var(--accent-dark);
+  color: var(--white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--ink);
+}
+
+.form-status {
+  margin: 16px 0 0;
+  font-weight: 700;
+}
+
+.privacy {
+  max-width: 760px;
+  margin-top: 80px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.privacy h2 {
+  font-size: 22px;
+}
+
+/* ---------- Footer and 404 ---------- */
+
+.site-footer {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.site-footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.site-footer span {
+  margin-right: auto;
+}
+
+.error-page {
+  padding: 15vh 0 120px;
+}
+
+/* ---------- Reveal animation (only when JS is running) ---------- */
+
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+html.js .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Tablet and desktop ---------- */
+
+@media (min-width: 761px) {
+  .menu-button {
+    display: none;
+  }
+
+  .header-inner {
+    gap: 24px;
+  }
+
+  .site-nav {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .site-nav a {
+    font-size: 14px;
+  }
+
+  .languages {
+    padding-left: 20px;
+  }
+
+  .hero {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(40px, 8vw, 112px);
+    padding: clamp(64px, 11vw, 144px) 0 clamp(72px, 12vw, 160px);
+  }
+
+  .portrait {
+    width: 100%;
+    max-width: 400px;
+    justify-self: end;
+  }
+
+  .overview-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-3,
+  .projects {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .subject-list {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 32px;
+  }
+
+  .contact-layout {
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(40px, 10vw, 140px);
+  }
+
+  .page-content {
+    padding-top: clamp(56px, 9vw, 112px);
+  }
+}
+
+@media (min-width: 1100px) {
+  .overview-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+TOOL RESULT:
+File created successfully at: /home/claude/tsis/site/css/style.css (file state is current in your context — no need to Read it back)
+
+CLAUDE (tool Write -> /home/claude/tsis/site/js/i18n.js):
+/*
+ * i18n.js — language engine (Kazakh / Russian / English).
+ *
+ * Content lives in js/i18n/{kk,ru,en}.js as window.I18N.<lang> = { nested keys }.
+ * Elements opt in with:
+ *   data-i18n="section.key"              -> textContent
+ *   data-i18n-attr="attr:key attr2:key2" -> attributes (aria-label, alt, …)
+ * Text is always inserted with textContent / setAttribute, never innerHTML.
+ *
+ * Language resolution order: ?lang= → localStorage → browser language → English.
+ */
+(function () {
+  'use strict';
+
+  var SUPPORTED = ['kk', 'ru', 'en'];
+  var FALLBACK = 'en';
+  var STORAGE_KEY = 'lang';
+  var current = FALLBACK;
+
+  // localStorage can throw (private mode, blocked storage) — never let it break the page.
+  function readStored() {
+    try {
+      return window.localStorage.getItem(STORAGE_KEY);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveStored(lang) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, lang);
+    } catch (e) {
+      /* storage unavailable: the choice simply is not remembered */
+    }
+  }
+
+  function isSupported(lang) {
+    return SUPPORTED.indexOf(lang) !== -1;
+  }
+
+  function resolveLanguage() {
+    var query = new URLSearchParams(window.location.search).get('lang');
+    if (isSupported(query)) return query;
+
+    var stored = readStored();
+    if (isSupported(stored)) return stored;
+
+    var browser = (navigator.language || '').slice(0, 2).toLowerCase();
+    if (isSupported(browser)) return browser;
+
+    return FALLBACK;
+  }
+
+  // Look up "a.b.c" in one dictionary.
+  function lookup(lang, key) {
+    var dict = (window.I18N || {})[lang];
+    return key.split('.').reduce(function (node, part) {
+      return node && typeof node === 'object' ? node[part] : undefined;
+    }, dict);
+  }
+
+  // Translate a key in the current language; fall back to English, then to ''.
+  function t(key) {
+    var text = lookup(current, key);
+    if (typeof text === 'string') return text;
+    var fallback = lookup(FALLBACK, key);
+    if (typeof fallback === 'string') {
+      console.warn('[i18n] missing "' + key + '" in ' + current + ', using English');
+      return fallback;
+    }
+    console.warn('[i18n] unknown key "' + key + '"');
+    return '';
+  }
+
+  function render() {
+    var page = document.body.getAttribute('data-page');
+
+    document.documentElement.lang = current;
+
+    // Page title and meta description.
+    var title = t('pages.' + page + '.title');
+    if (title) document.title = title;
+    var meta = document.querySelector('meta[name="description"]');
+    var description = t('pages.' + page + '.description');
+    if (meta && description) meta.setAttribute('content', description);
+
+    // Text content.
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var text = t(el.getAttribute('data-i18n'));
+      if (text) el.textContent = text;
+    });
+
+    // Attributes.
+    document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
+      el.getAttribute('data-i18n-attr').split(/\s+/).forEach(function (pair) {
+        var parts = pair.split(':');
+        var text = parts.length === 2 ? t(parts[1]) : '';
+        if (text) el.setAttribute(parts[0], text);
+      });
+    });
+
+    // Language buttons show which language is active.
+    document.querySelectorAll('[data-lang]').forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.getAttribute('data-lang') === current));
+    });
+  }
+
+  function setLanguage(lang) {
+    if (!isSupported(lang)) return;
+    current = lang;
+    saveStored(lang);
+    render();
+    // Let other scripts (contact form, menu) re-translate their dynamic text.
+    document.dispatchEvent(new CustomEvent('languagechange', { detail: { lang: lang } }));
+  }
+
+  function init() {
+    current = resolveLanguage();
+    saveStored(current);
+    render();
+
+    // A shared link with ?lang= has done its job: keep the address bar clean.
+    if (new URLSearchParams(window.location.search).has('lang') && window.history.replaceState) {
+      var url = new URL(window.location.href);
+      url.searchParams.delete('lang');
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    }
+
+    // Switch in place: no reload, the visitor stays on the same page and position.
+    document.querySelectorAll('[data-lang]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        setLanguage(button.getAttribute('data-lang'));
+      });
+    });
+  }
+
+  window.I18n = {
+    t: t,
+    setLanguage: setLanguage,
+    current: function () { return current; }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+
+TOOL RESULT:
+File created successfully at: /home/claude/tsis/site/js/i18n.js (file state is current in your context — no need to Read it back)
+
+CLAUDE (tool Write -> /home/claude/tsis/site/js/main.js):
+/*
+ * main.js — mobile menu, active navigation link, reveal animation, footer year.
+ * Plain ES2017 (no optional chaining) so older mobile browsers can parse it.
+ */
+(function () {
+  'use strict';
+
+  function t(key) {
+    return window.I18n ? window.I18n.t(key) : '';
+  }
+
+  // Highlight the current page in the navigation.
+  function markActiveLink() {
+    var page = document.body.getAttribute('data-page');
+    var link = document.querySelector('[data-page-link="' + page + '"]');
+    if (link) link.setAttribute('aria-current', 'page');
+  }
+
+  // Mobile menu: button toggles, Escape and link clicks close it.
+  function initMenu() {
+    var button = document.querySelector('.menu-button');
+    var nav = document.querySelector('.site-nav');
+    if (!button || !nav) return;
+
+    function setOpen(open) {
+      nav.classList.toggle('open', open);
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', t(open ? 'nav.close' : 'nav.menu') || (open ? 'Close menu' : 'Open menu'));
+    }
+
+    button.addEventListener('click', function () {
+      setOpen(!nav.classList.contains('open'));
+    });
+
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        setOpen(false);
+      });
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+
+    // Keep the button label in the new language.
+    document.addEventListener('languagechange', function () {
+      setOpen(nav.classList.contains('open'));
+    });
+  }
+
+  // Fade sections in when they scroll into view. Without IntersectionObserver
+  // (old browsers) everything is shown immediately so content is never hidden.
+  function initReveal() {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('visible'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    items.forEach(function (el) { observer.observe(el); });
+  }
+
+  function setYear() {
+    var year = document.querySelector('[data-year]');
+    if (year) year.textContent = String(new Date().getFullYear());
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    markActiveLink();
+    initMenu();
+    initReveal();
+    setYear();
+  });
+})();
+
+
+TOOL RESULT:
+File created successfully at: /home/claude/tsis/site/js/main.js (file state is current in your context — no need to Read it back)
+
+CLAUDE (tool Write -> /home/claude/tsis/site/js/contact.js):
+/*
+ * contact.js — contact form validation and mailto hand-off.
+ * Nothing is sent to or stored on a server: a valid form opens the visitor's
+ * own email app. All values are URL-encoded; nothing is inserted as HTML.
+ */
+(function () {
+  'use strict';
+
+  var RECIPIENT = 'n_mukhambet@kbtu.kz';
+  var FIELDS = ['name', 'email', 'message'];
+  var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var MAX_LENGTH = { name: 100, email: 254, message: 2000 };
+
+  function t(key) {
+    return window.I18n ? window.I18n.t(key) : '';
+  }
+
+  // Returns the error key for a field, or '' when the value is valid.
+  function errorFor(field, value) {
+    if (!value) return 'contact.errors.' + field;
+    if (field === 'email' && !EMAIL_PATTERN.test(value)) return 'contact.errors.email';
+    if (value.length > MAX_LENGTH[field]) return 'contact.errors.tooLong';
+    return '';
+  }
+
+  function showResult(field, errorKey) {
+    var input = document.getElementById(field);
+    var message = document.getElementById(field + '-error');
+    message.setAttribute('data-error-key', errorKey);
+    message.textContent = errorKey ? t(errorKey) : '';
+    if (errorKey) {
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', field + '-error');
+    } else {
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+    }
+  }
+
+  function validate(field) {
+    var value = document.getElementById(field).value.trim();
+    var errorKey = errorFor(field, value);
+    showResult(field, errorKey);
+    return errorKey === '';
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var form = document.getElementById('contact-form');
+    if (!form) return;
+    var status = document.getElementById('form-status');
+
+    // Re-check a field while the visitor fixes it.
+    FIELDS.forEach(function (field) {
+      document.getElementById(field).addEventListener('input', function () {
+        if (this.hasAttribute('aria-invalid')) validate(field);
+      });
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      // Validate every field (map, not every(), so all errors are shown at once).
+      var results = FIELDS.map(validate);
+      var firstInvalid = FIELDS[results.indexOf(false)];
+      if (firstInvalid) {
+        status.removeAttribute('data-status-key');
+        status.textContent = '';
+        // Focus moves to the first problem; its error is read via aria-describedby.
+        document.getElementById(firstInvalid).focus();
+        return;
+      }
+
+      var name = document.getElementById('name').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var message = document.getElementById('message').value.trim();
+      var subject = encodeURIComponent('Message from ' + name);
+      var body = encodeURIComponent(message + '\n\nFrom: ' + name + ' (' + email + ')');
+
+      status.setAttribute('data-status-key', 'contact.success');
+      status.textContent = t('contact.success');
+      window.location.href = 'mailto:' + RECIPIENT + '?subject=' + subject + '&body=' + body;
+    });
+
+    // Translate visible messages when the language changes.
+    document.addEventListener('languagechange', function () {
+      FIELDS.forEach(function (field) {
+        var message = document.getElementById(field + '-error');
+        var key = message.getAttribute('data-error-key');
+        if (key) message.textContent = t(key);
+      });
+      var statusKey = status.getAttribute('data-status-key');
+      if (statusKey) status.textContent = t(statusKey);
+    });
+  });
+})();
+
+
+TOOL RESULT:
+File created successfully at: /home/claude/tsis/site/js/contact.js (file state is current in your context — no need to Read it back)
+
+CLAUDE (tool Write -> /home/claude/tsis/site/js/i18n/en.js):
+/* English dictionary. Keys must match kk.js and ru.js exactly. */
+window.I18N = window.I18N || {};
+window.I18N.en = {
+  pages: {
+    home: { title: 'Nuray Mukhambet | Information Systems student', description: 'Personal website of Nuray Mukhambet, Information Systems student at KBTU.' },
+    education: { title: 'Education | Nuray Mukhambet', description: 'Education and completed subjects of Nuray Mukhambet.' },
+    activities: { title: 'Activities | Nuray Mukhambet', description: 'Hobbies, achievements and extracurricular activities of Nuray Mukhambet.' },
+    projects: { title: 'Projects | Nuray Mukhambet', description: 'Projects and technical skills of Nuray Mukhambet.' },
+    contact: { title: 'Contact | Nuray Mukhambet', description: 'Contact Nuray Mukhambet by email or GitHub.' },
+    404: { title: 'Page not found | Nuray Mukhambet', description: 'Page not found.' }
+  },
+
+  a11y: {
+    skip: 'Skip to content',
+    langLabel: 'Choose language'
+  },
+
+  nav: {
+    home: 'Home',
+    education: 'Education',
+    activities: 'Activities',
+    projects: 'Projects',
+    contact: 'Contact',
+    menu: 'Open menu',
+    close: 'Close menu',
+    label: 'Main navigation'
+  },
+
+  home: {
+    eyebrow: 'Information Systems student',
+    title: 'Nuray Mukhambet',
+    location: 'Information Systems student at KBTU (Kazakh-British Technical University), Almaty.',
+    intro: 'I am interested in how information systems and software help people and organisations work better.',
+    cta: 'View my projects →',
+    photoAlt: 'Portrait of Nuray Mukhambet on a waterfront at night',
+    futureEyebrow: 'Looking ahead',
+    futureTitle: 'Future plans',
+    futureText: 'I plan to graduate in 2028 and work as a business analyst, connecting business needs with IT solutions.',
+    overviewEyebrow: 'Overview',
+    overviewTitle: 'Main information',
+    overviewEducationTitle: 'Education',
+    overviewEducationText: '3rd-year Information Systems student at KBTU, graduate of NIS Taldykorgan.',
+    overviewActivitiesTitle: 'Activities',
+    overviewActivitiesText: 'UNICEF volunteer and mentor, olympiad winner, IELTS 7.5, SAT 1510.',
+    overviewProjectsTitle: 'Projects',
+    overviewProjectsText: 'ZenFlow web app, the UMAY company website and this trilingual site.',
+    overviewContactTitle: 'Contact',
+    overviewContactText: 'Write to my university email or find me on GitHub.',
+    overviewLink: 'Learn more →'
+  },
+
+  education: {
+    eyebrow: 'Learning',
+    title: 'Education',
+    kbtu: 'KBTU — Kazakh-British Technical University',
+    kbtuDetail: 'School of Information Technology and Engineering (SITE) · Information Systems · 3rd year · studying since 2024',
+    school: 'Nazarbayev Intellectual School (NIS)',
+    schoolDetail: 'Taldykorgan',
+    subjectsTitle: 'Completed subjects'
+  },
+
+  subjects: {
+    programming: 'Programming Principles',
+    programmingDesc: 'First programming course: variables, control flow, functions and basic algorithms.',
+    calculus: 'Calculus',
+    calculusDesc: 'Limits, derivatives and integrals of functions of one variable.',
+    discrete: 'Discrete Mathematics',
+    discreteDesc: 'Logic, sets, combinatorics and graphs — the mathematics behind computing.',
+    databases: 'Databases',
+    databasesDesc: 'Relational data modelling, SQL queries and database design.',
+    oop: 'Object-Oriented Programming',
+    oopDesc: 'Classes, objects, inheritance and polymorphism for structuring software.',
+    architecture: 'Computer Architecture',
+    architectureDesc: 'How processors, memory and input/output devices work at the hardware level.'
+  },
+
+  activities: {
+    eyebrow: 'Outside the classroom',
+    title: 'Activities',
+    hobbies: 'Hobbies',
+    hobby1: 'Reading',
+    hobby2: 'Yoga',
+    hobby3: 'Pilates',
+    achievements: 'Achievements',
+    achievement1: '1st place, regional History of Kazakhstan olympiad (2023)',
+    achievement2: 'UNICEF Best Volunteer of the Year (2023)',
+    achievement3: 'IELTS 7.5',
+    achievement4: 'SAT 1510',
+    extra: 'Volunteering and work',
+    extra1: 'UNICEF volunteer and mentor for new volunteers',
+    extra2: 'Volunteer at the Almaty Marathon',
+    extra3: 'Assistant to the CEO at Bridge of Sales'
+  },
+
+  projects: {
+    eyebrow: 'Selected work',
+    title: 'Projects',
+    zenflow: "A team full-stack web app that adapts a daily to-do list to the user's sleep, mood and energy, using the Eisenhower matrix.",
+    zenflowRole: 'My role: UI design and the Angular front-end.',
+    umayTitle: 'UMAY website',
+    umay: 'Website for a medical company with a news section managed through an admin panel.',
+    umayRole: 'I built the whole site myself: pages, news admin panel and serverless functions.',
+    private: 'Private client repository — no public link',
+    personalTitle: 'This personal website',
+    personal: 'A minimalist personal website in Kazakh, Russian and English, built with an AI coding assistant and reviewed by me.',
+    open: 'View code on GitHub →',
+    skillsTitle: 'Skills'
+  },
+
+  contact: {
+    eyebrow: 'Say hello',
+    title: 'Contact',
+    intro: 'If you would like to get in touch, send me a message. The form opens your own email app.',
+    name: 'Name',
+    email: 'Email',
+    message: 'Message',
+    send: 'Open email app',
+    success: 'Your email app should open now. If it does not, write directly to n_mukhambet@kbtu.kz.',
+    privacyTitle: 'Privacy',
+    privacy: 'This website uses no cookies, analytics or trackers. The form does not send or store anything on a server — it only opens your email app. Your language choice is saved in your browser (localStorage). I publish only information I am comfortable sharing.',
+    errors: {
+      name: 'Please enter your name.',
+      email: 'Please enter a valid email address.',
+      message: 'Please enter a message.',
+      tooLong: 'This text is too long.'
+    }
+  },
+
+  footer: {
+    name: 'Nuray Mukhambet',
+    contact: 'Get in touch',
+    github: 'GitHub'
+  },
+
+  error: {
+    title: 'Page not found',
+    text: 'The page you are looking for does not exist or has been moved.',
+    home: 'Back to home →'
+  }
+};
+
+
+TOOL RESULT:
+File created successfully at: /home/claude/tsis/site/js/i18n/en.js (file state is current in your context — no need to Read it back)
+
+CLAUDE (tool Write -> /home/claude/tsis/site/js/i18n/ru.js):
+/* Русский словарь. Ключи должны совпадать с en.js и kk.js. */
+window.I18N = window.I18N || {};
+window.I18N.ru = {
+  pages: {
+    home: { title: 'Нурай Мухамбет | Студентка информационных систем', description: 'Личный сайт Нурай Мухамбет, студентки направления «Информационные системы» в КБТУ.' },
+    education: { title: 'Образование | Нурай Мухамбет', description: 'Образование и пройденные предметы Нурай Мухамбет.' },
+    activities: { title: 'Деятельность | Нурай Мухамбет', description: 'Хобби, достижения и внеучебная деятельность Нурай Мухамбет.' },
+    projects: { title: 'Проекты | Нурай Мухамбет', description: 'Проекты и технические навыки Нурай Мухамбет.' },
+    contact: { title: 'Контакты | Нурай Мухамбет', description: 'Связаться с Нурай Мухамбет по электронной почте или через GitHub.' },
+    404: { title: 'Страница не найдена | Нурай Мухамбет', description: 'Страница не найдена.' }
+  },
+
+  a11y: {
+    skip: 'Перейти к содержимому',
+    langLabel: 'Выбор языка'
+  },
+
+  nav: {
+    home: 'Главная',
+    education: 'Образование',
+    activities: 'Деятельность',
+    projects: 'Проекты',
+    contact: 'Контакты',
+    menu: 'Открыть меню',
+    close: 'Закрыть меню',
+    label: 'Основное меню'
+  },
+
+  home: {
+    eyebrow: 'Студентка информационных систем',
+    title: 'Нурай Мухамбет',
+    location: 'Студентка направления «Информационные системы» в КБТУ (Казахстанско-Британский технический университет), Алматы.',
+    intro: 'Мне интересно, как информационные системы и программное обеспечение помогают людям и организациям работать лучше.',
+    cta: 'Мои проекты →',
+    photoAlt: 'Портрет Нурай Мухамбет на набережной ночью',
+    futureEyebrow: 'Взгляд в будущее',
+    futureTitle: 'Планы на будущее',
+    futureText: 'Я планирую окончить университет в 2028 году и работать бизнес-аналитиком, связывая потребности бизнеса с IT-решениями.',
+    overviewEyebrow: 'Кратко',
+    overviewTitle: 'Основная информация',
+    overviewEducationTitle: 'Образование',
+    overviewEducationText: 'Студентка 3 курса КБТУ по направлению «Информационные системы», выпускница НИШ Талдыкорган.',
+    overviewActivitiesTitle: 'Деятельность',
+    overviewActivitiesText: 'Волонтёр и наставник UNICEF, победитель олимпиады, IELTS 7.5, SAT 1510.',
+    overviewProjectsTitle: 'Проекты',
+    overviewProjectsText: 'Веб-приложение ZenFlow, сайт компании UMAY и этот трёхъязычный сайт.',
+    overviewContactTitle: 'Контакты',
+    overviewContactText: 'Напишите на мою университетскую почту или найдите меня на GitHub.',
+    overviewLink: 'Подробнее →'
+  },
+
+  education: {
+    eyebrow: 'Учёба',
+    title: 'Образование',
+    kbtu: 'КБТУ — Казахстанско-Британский технический университет',
+    kbtuDetail: 'Школа информационных технологий и инженерии (SITE) · Информационные системы · 3 курс · учусь с 2024 года',
+    school: 'Назарбаев Интеллектуальная школа (НИШ)',
+    schoolDetail: 'Талдыкорган',
+    subjectsTitle: 'Пройденные предметы'
+  },
+
+  subjects: {
+    programming: 'Основы программирования',
+    programmingDesc: 'Первый курс программирования: переменные, условия и циклы, функции, базовые алгоритмы.',
+    calculus: 'Математический анализ',
+    calculusDesc: 'Пределы, производные и интегралы функций одной переменной.',
+    discrete: 'Дискретная математика',
+    discreteDesc: 'Логика, множества, комбинаторика и графы — математика, на которой строится информатика.',
+    databases: 'Базы данных',
+    databasesDesc: 'Реляционное моделирование данных, SQL-запросы и проектирование баз данных.',
+    oop: 'Объектно-ориентированное программирование',
+    oopDesc: 'Классы, объекты, наследование и полиморфизм для структурирования программ.',
+    architecture: 'Архитектура компьютера',
+    architectureDesc: 'Как устроены процессор, память и устройства ввода-вывода на аппаратном уровне.'
+  },
+
+  activities: {
+    eyebrow: 'Вне учёбы',
+    title: 'Деятельность',
+    hobbies: 'Хобби',
+    hobby1: 'Чтение',
+    hobby2: 'Йога',
+    hobby3: 'Пилатес',
+    achievements: 'Достижения',
+    achievement1: '1 место, областная олимпиада по истории Казахстана (2023)',
+    achievement2: 'Лучший волонтёр года UNICEF (2023)',
+    achievement3: 'IELTS 7.5',
+    achievement4: 'SAT 1510',
+    extra: 'Волонтёрство и работа',
+    extra1: 'Волонтёр UNICEF и наставник для новых волонтёров',
+    extra2: 'Волонтёр Алматинского марафона',
+    extra3: 'Ассистент генерального директора в Bridge of Sales'
+  },
+
+  projects: {
+    eyebrow: 'Избранные работы',
+    title: 'Проекты',
+    zenflow: 'Командное full-stack веб-приложение, которое подстраивает список дел на день под сон, настроение и уровень энергии пользователя с помощью матрицы Эйзенхауэра.',
+    zenflowRole: 'Моя роль: UI-дизайн и фронтенд на Angular.',
+    umayTitle: 'Сайт UMAY',
+    umay: 'Сайт медицинской компании с разделом новостей, которым управляют через админ-панель.',
+    umayRole: 'Весь сайт я сделала сама: страницы, админ-панель новостей и serverless-функции.',
+    private: 'Закрытый репозиторий клиента — публичной ссылки нет',
+    personalTitle: 'Этот личный сайт',
+    personal: 'Минималистичный личный сайт на казахском, русском и английском языках, созданный с помощью ИИ-ассистента и проверенный мной.',
+    open: 'Код на GitHub →',
+    skillsTitle: 'Навыки'
+  },
+
+  contact: {
+    eyebrow: 'Напишите мне',
+    title: 'Контакты',
+    intro: 'Если хотите связаться со мной, отправьте сообщение. Форма откроет ваше почтовое приложение.',
+    name: 'Имя',
+    email: 'Электронная почта',
+    message: 'Сообщение',
+    send: 'Открыть почтовое приложение',
+    success: 'Сейчас должно открыться почтовое приложение. Если этого не произошло, напишите напрямую на n_mukhambet@kbtu.kz.',
+    privacyTitle: 'Конфиденциальность',
+    privacy: 'Сайт не использует cookie, аналитику и трекеры. Форма ничего не отправляет и не хранит на сервере — она только открывает ваше почтовое приложение. Выбранный язык сохраняется в вашем браузере (localStorage). Я публикую только ту информацию, которой готова делиться.',
+    errors: {
+      name: 'Введите имя.',
+      email: 'Введите корректный адрес электронной почты.',
+      message: 'Введите сообщение.',
+      tooLong: 'Текст слишком длинный.'
+    }
+  },
+
+  footer: {
+    name: 'Нурай Мухамбет',
+    contact: 'Связаться',
+    github: 'GitHub'
+  },
+
+  error: {
+    title: 'Страница не найдена',
+    text: 'Страница, которую вы ищете, не существует или была перемещена.',
+    home: 'На главную →'
+  }
+};
+
+
+TOOL RESULT:
+File created successfully at: /home/claude/tsis/site/js/i18n/ru.js (file state is current in your context — no need to Read it back)
+
+CLAUDE (tool Write -> /home/claude/tsis/site/js/i18n/kk.js):
+/* Қазақша сөздік. Кілттер en.js және ru.js файлдарымен бірдей болуы керек. */
+window.I18N = window.I18N || {};
+window.I18N.kk = {
+  pages: {
+    home: { title: 'Нұрай Мухамбет | Ақпараттық жүйелер студенті', description: 'ҚБТУ-дың «Ақпараттық жүйелер» бағытының студенті Нұрай Мухамбеттің жеке сайты.' },
+    education: { title: 'Білім | Нұрай Мухамбет', description: 'Нұрай Мухамбеттің білімі және өткен пәндері.' },
+    activities: { title: 'Белсенділік | Нұрай Мухамбет', description: 'Нұрай Мухамбеттің хоббиі, жетістіктері және оқудан тыс белсенділігі.' },
+    projects: { title: 'Жобалар | Нұрай Мухамбет', description: 'Нұрай Мухамбеттің жобалары мен техникалық дағдылары.' },
+    contact: { title: 'Байланыс | Нұрай Мухамбет', description: 'Нұрай Мухамбетпен электрондық пошта немесе GitHub арқылы байланысу.' },
+    404: { title: 'Бет табылмады | Нұрай Мухамбет', description: 'Бет табылмады.' }
+  },
+
+  a11y: {
+    skip: 'Негізгі мазмұнға өту',
+    langLabel: 'Тілді таңдау'
+  },
+
+  nav: {
+    home: 'Басты бет',
+    education: 'Білім',
+    activities: 'Белсенділік',
+    projects: 'Жобалар',
+    contact: 'Байланыс',
+    menu: 'Мәзірді ашу',
+    close: 'Мәзірді жабу',
+    label: 'Негізгі мәзір'
+  },
+
+  home: {
+    eyebrow: 'Ақпараттық жүйелер студенті',
+    title: 'Нұрай Мухамбет',
+    location: 'Алматыдағы ҚБТУ-дың (Қазақстан-Британ техникалық университеті) «Ақпараттық жүйелер» бағытының студентімін.',
+    intro: 'Ақпараттық жүйелер мен бағдарламалық қамтамасыз ету адамдар мен ұйымдардың жұмысын қалай жақсартатыны маған қызық.',
+    cta: 'Жобаларым →',
+    photoAlt: 'Түнгі жағалаудағы Нұрай Мухамбеттің портреті',
+    futureEyebrow: 'Алдағы мақсат',
+    futureTitle: 'Болашақ жоспарлар',
+    futureText: '2028 жылы университетті бітіріп, бизнес-талдаушы болып жұмыс істеуді жоспарлаймын: бизнес қажеттіліктерін IT шешімдерімен байланыстырғым келеді.',
+    overviewEyebrow: 'Қысқаша',
+    overviewTitle: 'Негізгі ақпарат',
+    overviewEducationTitle: 'Білім',
+    overviewEducationText: 'ҚБТУ-дың «Ақпараттық жүйелер» бағытының 3-курс студенті, Талдықорған НЗМ түлегі.',
+    overviewActivitiesTitle: 'Белсенділік',
+    overviewActivitiesText: 'UNICEF волонтері және тәлімгері, олимпиада жеңімпазы, IELTS 7.5, SAT 1510.',
+    overviewProjectsTitle: 'Жобалар',
+    overviewProjectsText: 'ZenFlow веб-қосымшасы, UMAY компаниясының сайты және осы үш тілді сайт.',
+    overviewContactTitle: 'Байланыс',
+    overviewContactText: 'Университеттік поштама жазыңыз немесе GitHub-та табыңыз.',
+    overviewLink: 'Толығырақ →'
+  },
+
+  education: {
+    eyebrow: 'Оқу',
+    title: 'Білім',
+    kbtu: 'ҚБТУ — Қазақстан-Британ техникалық университеті',
+    kbtuDetail: 'Ақпараттық технологиялар және инженерия мектебі (SITE) · Ақпараттық жүйелер · 3-курс · 2024 жылдан бері оқимын',
+    school: 'Назарбаев Зияткерлік мектебі (НЗМ)',
+    schoolDetail: 'Талдықорған',
+    subjectsTitle: 'Өткен пәндер'
+  },
+
+  subjects: {
+    programming: 'Бағдарламалау негіздері',
+    programmingDesc: 'Бағдарламалаудың алғашқы курсы: айнымалылар, шарттар мен циклдер, функциялар, негізгі алгоритмдер.',
+    calculus: 'Математикалық талдау',
+    calculusDesc: 'Бір айнымалылы функциялардың шектері, туындылары және интегралдары.',
+    discrete: 'Дискретті математика',
+    discreteDesc: 'Логика, жиындар, комбинаторика және графтар — информатиканың математикалық негізі.',
+    databases: 'Деректер қорлары',
+    databasesDesc: 'Деректерді реляциялық модельдеу, SQL сұраныстары және деректер қорын жобалау.',
+    oop: 'Объектіге бағытталған бағдарламалау',
+    oopDesc: 'Бағдарламаны құрылымдауға арналған кластар, объектілер, мұрагерлік және полиморфизм.',
+    architecture: 'Компьютер архитектурасы',
+    architectureDesc: 'Процессор, жад және енгізу-шығару құрылғылары аппараттық деңгейде қалай жұмыс істейді.'
+  },
+
+  activities: {
+    eyebrow: 'Оқудан тыс',
+    title: 'Белсенділік',
+    hobbies: 'Хобби',
+    hobby1: 'Кітап оқу',
+    hobby2: 'Йога',
+    hobby3: 'Пилатес',
+    achievements: 'Жетістіктер',
+    achievement1: 'Қазақстан тарихынан облыстық олимпиада, 1-орын (2023)',
+    achievement2: 'UNICEF-тің «Жылдың үздік волонтері» (2023)',
+    achievement3: 'IELTS 7.5',
+    achievement4: 'SAT 1510',
+    extra: 'Волонтерлік және жұмыс',
+    extra1: 'UNICEF волонтері және жаңа волонтерлердің тәлімгері',
+    extra2: 'Алматы марафонының волонтері',
+    extra3: 'Bridge of Sales компаниясында бас директордың ассистенті'
+  },
+
+  projects: {
+    eyebrow: 'Таңдаулы жұмыстар',
+    title: 'Жобалар',
+    zenflow: 'Эйзенхауэр матрицасы арқылы күнделікті істер тізімін пайдаланушының ұйқысына, көңіл күйіне және қуатына бейімдейтін командалық full-stack веб-қосымша.',
+    zenflowRole: 'Менің рөлім: UI дизайн және Angular-дағы фронтенд.',
+    umayTitle: 'UMAY сайты',
+    umay: 'Жаңалықтар бөлімі әкімшілік панель арқылы басқарылатын медициналық компанияның сайты.',
+    umayRole: 'Сайтты толығымен өзім жасадым: беттерін, жаңалықтардың әкімшілік панелін және serverless функцияларын.',
+    private: 'Клиенттің жабық репозиторийі — ашық сілтеме жоқ',
+    personalTitle: 'Осы жеке сайт',
+    personal: 'Қазақ, орыс және ағылшын тілдеріндегі минималистік жеке сайт: ЖИ көмекшісімен жасалып, өзім тексердім.',
+    open: 'GitHub-тағы код →',
+    skillsTitle: 'Дағдылар'
+  },
+
+  contact: {
+    eyebrow: 'Хабарласыңыз',
+    title: 'Байланыс',
+    intro: 'Маған хабарласқыңыз келсе, хат жіберіңіз. Форма сіздің пошта қолданбаңызды ашады.',
+    name: 'Атыңыз',
+    email: 'Электрондық пошта',
+    message: 'Хабарлама',
+    send: 'Пошта қолданбасын ашу',
+    success: 'Қазір пошта қолданбасы ашылуы керек. Ашылмаса, n_mukhambet@kbtu.kz мекенжайына тікелей жазыңыз.',
+    privacyTitle: 'Құпиялылық',
+    privacy: 'Сайт cookie, аналитика және трекерлерді қолданбайды. Форма серверге ештеңе жібермейді және сақтамайды — тек пошта қолданбаңызды ашады. Таңдалған тіл браузеріңізде (localStorage) сақталады. Мен тек бөлісуге дайын ақпаратты жариялаймын.',
+    errors: {
+      name: 'Атыңызды енгізіңіз.',
+      email: 'Дұрыс электрондық пошта мекенжайын енгізіңіз.',
+      message: 'Хабарламаны енгізіңіз.',
+      tooLong: 'Мәтін тым ұзын.'
+    }
+  },
+
+  footer: {
+    name: 'Нұрай Мухамбет',
+    contact: 'Хабарласу',
+    github: 'GitHub'
+  },
+
+  error: {
+    title: 'Бет табылмады',
+    text: 'Сіз іздеген бет жоқ немесе басқа жерге көшірілген.',
+    home: 'Басты бетке →'
+  }
+};
+
+
+TOOL RESULT:
+File created successfully at: /home/claude/tsis/site/js/i18n/kk.js (file state is current in your context — no need to Read it back)
+
+CLAUDE (tool Bash): Generate refactored HTML pages, .htaccess, check JS
+$ cd /home/claude/tsis/site && sed -i 's/бизнес-талдаушы болып/бизнес-аналитик болып/' js/i18n/kk.js && mkdir -p /home/claude/tsis/tools && cat > /home/claude/tsis/tools/build_pages.py <<'PYEOF'
+"""Generates the six HTML pages with one shared header/footer (avoids drift between pages)."""
+import os, sys
+OUT = sys.argv[1]
+
+def head(page, title, desc, extra_js='', absolute=False):
+    p = '/' if absolute else ''
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add('js');</script>
+  <title>{title}</title>
+  <meta name="description" content="{desc}">
+  <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{p}css/style.css">
+  <script src="{p}js/i18n/kk.js" defer></script>
+  <script src="{p}js/i18n/ru.js" defer></script>
+  <script src="{p}js/i18n/en.js" defer></script>
+  <script src="{p}js/i18n.js" defer></script>
+  <script src="{p}js/main.js" defer></script>{extra_js}
+</head>
+<body data-page="{page}">
+'''
+
+def header(absolute=False):
+    p = '/' if absolute else ''
+    links = [('home', 'index.html', 'Home'), ('education', 'education.html', 'Education'),
+             ('activities', 'activities.html', 'Activities'), ('projects', 'projects.html', 'Projects'),
+             ('contact', 'contact.html', 'Contact')]
+    nav = '\n'.join(f'        <a href="{p}{href}" data-page-link="{key}" data-i18n="nav.{key}">{label}</a>' for key, href, label in links)
+    return f'''  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{p}index.html" aria-label="Nuray Mukhambet — home">NM</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-i18n-attr="aria-label:nav.menu">&#9776;</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
+{nav}
+      </nav>
+      <div class="languages" role="group" aria-label="Choose language" data-i18n-attr="aria-label:a11y.langLabel">
+        <button type="button" data-lang="kk" lang="kk" aria-label="Қазақша">Қаз</button>
+        <button type="button" data-lang="ru" lang="ru" aria-label="Русский">Рус</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">Eng</button>
+      </div>
+    </div>
+  </header>
+'''
+
+def footer(absolute=False):
+    p = '/' if absolute else ''
+    return f'''
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; <span data-year>2026</span> <span data-i18n="footer.name">Nuray Mukhambet</span></span>
+      <a href="{p}contact.html" data-i18n="footer.contact">Get in touch</a>
+      <a href="https://github.com/mnurai" target="_blank" rel="noopener noreferrer" data-i18n="footer.github">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
+'''
+
+pages = {}
+
+pages['index.html'] = head('home', 'Nuray Mukhambet | Information Systems student', 'Personal website of Nuray Mukhambet, Information Systems student at KBTU.') + header() + '''
+  <main id="main">
+    <section class="hero container reveal">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="home.eyebrow">Information Systems student</p>
+        <h1 data-i18n="home.title">Nuray Mukhambet</h1>
+        <p class="lead" data-i18n="home.location">Information Systems student at KBTU (Kazakh-British Technical University), Almaty.</p>
+        <p data-i18n="home.intro">I am interested in how information systems and software help people and organisations work better.</p>
+        <a class="text-link" href="projects.html" data-i18n="home.cta">View my projects →</a>
+      </div>
+      <img class="portrait" src="assets/nuray.jpg" width="640" height="800" alt="Portrait of Nuray Mukhambet on a waterfront at night" data-i18n-attr="alt:home.photoAlt">
+    </section>
+
+    <section class="section container reveal" aria-labelledby="overview-title">
+      <p class="eyebrow" data-i18n="home.overviewEyebrow">Overview</p>
+      <h2 id="overview-title" data-i18n="home.overviewTitle">Main information</h2>
+      <div class="overview-grid">
+''' + '\n'.join(f'''        <article class="card">
+          <h3 data-i18n="home.overview{K}Title">{K}</h3>
+          <p data-i18n="home.overview{K}Text">{T}</p>
+          <a class="text-link" href="{H}" data-i18n="home.overviewLink">Learn more →</a>
+        </article>''' for K, T, H in [
+    ('Education', '3rd-year Information Systems student at KBTU, graduate of NIS Taldykorgan.', 'education.html'),
+    ('Activities', 'UNICEF volunteer and mentor, olympiad winner, IELTS 7.5, SAT 1510.', 'activities.html'),
+    ('Projects', 'ZenFlow web app, the UMAY company website and this trilingual site.', 'projects.html'),
+    ('Contact', 'Write to my university email or find me on GitHub.', 'contact.html')]) + '''
+      </div>
+    </section>
+
+    <section class="section container reveal" aria-labelledby="future-title">
+      <p class="eyebrow" data-i18n="home.futureEyebrow">Looking ahead</p>
+      <h2 id="future-title" data-i18n="home.futureTitle">Future plans</h2>
+      <p data-i18n="home.futureText">I plan to graduate in 2028 and work as a business analyst, connecting business needs with IT solutions.</p>
+    </section>
+  </main>
+''' + footer()
+
+subjects = [('programming', 'Programming Principles', 'First programming course: variables, control flow, functions and basic algorithms.'),
+            ('calculus', 'Calculus', 'Limits, derivatives and integrals of functions of one variable.'),
+            ('discrete', 'Discrete Mathematics', 'Logic, sets, combinatorics and graphs — the mathematics behind computing.'),
+            ('databases', 'Databases', 'Relational data modelling, SQL queries and database design.'),
+            ('oop', 'Object-Oriented Programming', 'Classes, objects, inheritance and polymorphism for structuring software.'),
+            ('architecture', 'Computer Architecture', 'How processors, memory and input/output devices work at the hardware level.')]
+pages['education.html'] = head('education', 'Education | Nuray Mukhambet', 'Education and completed subjects of Nuray Mukhambet.') + header() + '''
+  <main id="main" class="container page-content">
+    <section class="reveal">
+      <p class="eyebrow" data-i18n="education.eyebrow">Learning</p>
+      <h1 data-i18n="education.title">Education</h1>
+
+      <div class="card">
+        <h2 data-i18n="education.kbtu">KBTU — Kazakh-British Technical University</h2>
+        <p data-i18n="education.kbtuDetail">School of Information Technology and Engineering (SITE) · Information Systems · 3rd year · studying since 2024</p>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="education.school">Nazarbayev Intellectual School (NIS)</h2>
+        <p data-i18n="education.schoolDetail">Taldykorgan</p>
+      </div>
+
+      <h2 data-i18n="education.subjectsTitle">Completed subjects</h2>
+      <ul class="subject-list">
+''' + '\n'.join(f'''        <li><strong data-i18n="subjects.{k}">{n}</strong><span data-i18n="subjects.{k}Desc">{d}</span></li>''' for k, n, d in subjects) + '''
+      </ul>
+    </section>
+  </main>
+''' + footer()
+
+def card(key, title, items):
+    lis = '\n'.join(f'            <li data-i18n="activities.{k}">{v}</li>' for k, v in items)
+    return f'''        <div class="card">
+          <h2 data-i18n="activities.{key}">{title}</h2>
+          <ul class="plain-list">
+{lis}
+          </ul>
+        </div>'''
+pages['activities.html'] = head('activities', 'Activities | Nuray Mukhambet', 'Hobbies, achievements and extracurricular activities of Nuray Mukhambet.') + header() + '''
+  <main id="main" class="container page-content">
+    <section class="reveal">
+      <p class="eyebrow" data-i18n="activities.eyebrow">Outside the classroom</p>
+      <h1 data-i18n="activities.title">Activities</h1>
+      <div class="grid-3">
+''' + '\n'.join([
+    card('achievements', 'Achievements', [('achievement1', '1st place, regional History of Kazakhstan olympiad (2023)'), ('achievement2', 'UNICEF Best Volunteer of the Year (2023)'), ('achievement3', 'IELTS 7.5'), ('achievement4', 'SAT 1510')]),
+    card('extra', 'Volunteering and work', [('extra1', 'UNICEF volunteer and mentor for new volunteers'), ('extra2', 'Volunteer at the Almaty Marathon'), ('extra3', 'Assistant to the CEO at Bridge of Sales')]),
+    card('hobbies', 'Hobbies', [('hobby1', 'Reading'), ('hobby2', 'Yoga'), ('hobby3', 'Pilates')])]) + '''
+      </div>
+    </section>
+  </main>
+''' + footer()
+
+pages['projects.html'] = head('projects', 'Projects | Nuray Mukhambet', 'Projects and technical skills of Nuray Mukhambet.') + header() + '''
+  <main id="main" class="container page-content">
+    <section class="reveal">
+      <p class="eyebrow" data-i18n="projects.eyebrow">Selected work</p>
+      <h1 data-i18n="projects.title">Projects</h1>
+      <div class="projects">
+        <article class="project card">
+          <p class="project-number">01</p>
+          <h2>ZenFlow</h2>
+          <p data-i18n="projects.zenflow">A team full-stack web app that adapts a daily to-do list to the user's sleep, mood and energy, using the Eisenhower matrix.</p>
+          <p class="stack">Angular 17 · Django REST Framework · JWT</p>
+          <p data-i18n="projects.zenflowRole">My role: UI design and the Angular front-end.</p>
+          <a class="text-link" href="https://github.com/mnurai/ZenFlow" target="_blank" rel="noopener noreferrer" data-i18n="projects.open">View code on GitHub →</a>
+        </article>
+
+        <article class="project card">
+          <p class="project-number">02</p>
+          <h2 data-i18n="projects.umayTitle">UMAY website</h2>
+          <p data-i18n="projects.umay">Website for a medical company with a news section managed through an admin panel.</p>
+          <p class="stack">HTML · CSS · JavaScript · Serverless functions</p>
+          <p data-i18n="projects.umayRole">I built the whole site myself: pages, news admin panel and serverless functions.</p>
+          <p class="muted" data-i18n="projects.private">Private client repository — no public link</p>
+        </article>
+
+        <article class="project card">
+          <p class="project-number">03</p>
+          <h2 data-i18n="projects.personalTitle">This personal website</h2>
+          <p data-i18n="projects.personal">A minimalist personal website in Kazakh, Russian and English, built with an AI coding assistant and reviewed by me.</p>
+          <p class="stack">HTML · CSS · JavaScript</p>
+          <a class="text-link" href="https://github.com/mnurai/nuray-personal-website" target="_blank" rel="noopener noreferrer" data-i18n="projects.open">View code on GitHub →</a>
+        </article>
+      </div>
+
+      <h2 data-i18n="projects.skillsTitle">Skills</h2>
+      <p class="skills">HTML · CSS · JavaScript · Python · SQL · Angular · Django · Git</p>
+    </section>
+  </main>
+''' + footer()
+
+def field(name, label, tag):
+    attrs = {'name': 'autocomplete="name" maxlength="100"', 'email': 'type="email" autocomplete="email" maxlength="254"', 'message': 'rows="6" maxlength="2000"'}[name]
+    control = f'<textarea id="message" name="message" {attrs} required></textarea>' if tag == 'textarea' else f'<input id="{name}" name="{name}" {attrs} required>'
+    return f'''        <label for="{name}" data-i18n="contact.{name}">{label}</label>
+        {control}
+        <span class="field-error" id="{name}-error"></span>'''
+pages['contact.html'] = head('contact', 'Contact | Nuray Mukhambet', 'Contact Nuray Mukhambet by email or GitHub.', '\n  <script src="js/contact.js" defer></script>') + header() + '''
+  <main id="main" class="container page-content">
+    <section class="contact-layout reveal">
+      <div>
+        <p class="eyebrow" data-i18n="contact.eyebrow">Say hello</p>
+        <h1 data-i18n="contact.title">Contact</h1>
+        <p data-i18n="contact.intro">If you would like to get in touch, send me a message. The form opens your own email app.</p>
+        <p>
+          <a class="text-link" href="mailto:n_mukhambet@kbtu.kz">n_mukhambet@kbtu.kz</a><br>
+          <a class="text-link" href="https://github.com/mnurai" target="_blank" rel="noopener noreferrer">github.com/mnurai</a>
+        </p>
+      </div>
+
+      <form id="contact-form" class="card" action="mailto:n_mukhambet@kbtu.kz" method="post" enctype="text/plain" novalidate>
+''' + '\n'.join([field('name', 'Name', 'input'), field('email', 'Email', 'input'), field('message', 'Message', 'textarea')]) + '''
+        <button class="button" type="submit" data-i18n="contact.send">Open email app</button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="privacy reveal" aria-labelledby="privacy-title">
+      <h2 id="privacy-title" data-i18n="contact.privacyTitle">Privacy</h2>
+      <p data-i18n="contact.privacy">This website uses no cookies, analytics or trackers. The form does not send or store anything on a server — it only opens your email app. Your language choice is saved in your browser (localStorage). I publish only information I am comfortable sharing.</p>
+    </section>
+  </main>
+''' + footer()
+
+# 404: absolute paths, because Apache serves it for any (also nested) missing URL.
+pages['404.html'] = head('404', 'Page not found | Nuray Mukhambet', 'Page not found.', absolute=True) + header(absolute=True) + '''
+  <main id="main" class="container error-page">
+    <p class="eyebrow">404</p>
+    <h1 data-i18n="error.title">Page not found</h1>
+    <p data-i18n="error.text">The page you are looking for does not exist or has been moved.</p>
+    <a class="text-link" href="/" data-i18n="error.home">Back to home →</a>
+  </main>
+''' + footer(absolute=True)
+
+for name, html in pages.items():
+    with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
+        f.write(html)
+    print('wrote', name, len(html))
+PYEOF
+python3 /home/claude/tsis/tools/build_pages.py /home/claude/tsis/site && cp /home/claude/tsis/bolt_v3/favicon.svg . && cat > .htaccess <<'EOF'
+# Apache configuration for InfinityFree (nuray-mukhambet.freedev.app)
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js
+
+# Custom error page (absolute asset paths inside 404.html)
+ErrorDocument 404 /404.html
+
+# Force HTTPS to the known hostname (review finding R-05: do not trust the Host header)
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://nuray-mukhambet.freedev.app%{REQUEST_URI} [R=301,L]
+
+# Basic security headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# No directory listings
+Options -Indexes
+EOF
+ls -la; for f in js/*.js js/i18n/*.js; do node --check $f || echo BAD $f; done
+
+TOOL RESULT:
+wrote index.html 5409
+wrote education.html 4545
+wrote activities.html 4095
+wrote projects.html 4747
+wrote contact.html 4632
+wrote 404.html 2817
+total 72
+drwxr-xr-x  5 root root 4096 Dec  1 08:38 .
+drwxr-xr-x 11 root root 4096 Dec  1 08:38 ..
+-rw-r--r--  1 root root  824 Dec  1 08:38 .htaccess
+-rw-r--r--  1 root root 2841 Dec  1 08:38 404.html
+-rw-r--r--  1 root root 4117 Dec  1 08:38 activities.html
+drwxr-xr-x  2 root root 4096 Nov 29 19:28 assets
+-rw-r--r--  1 root root 4656 Dec  1 08:38 contact.html
+drwxr-xr-x  2 root root 4096 Dec  1 08:36 css
+-rw-r--r--  1 root root 4574 Dec  1 08:38 education.html
+-rw-r--r--  1 root root  194 Dec  1 08:38 favicon.svg
+-rw-r--r--  1 root root 5441 Dec  1 08:38 index.html
+drwxr-xr-x  3 root root 4096 Dec  1 08:37 js
+-rw-r--r--  1 root root 4789 Dec  1 08:38 projects.html
+[This command modified 1 file you've previously read: js/i18n/kk.js. Call Read before editing.]
+
+CLAUDE (tool Bash): Add 3 tests and run full suite on refactored site
+$ cd /home/claude/tsis/tests && python3 - <<'EOF'
+s=open('run-tests.js').read()
+extra = r'''
+  // T-17 Shared header/footer identical on all pages (guards against drift between duplicated markup)
+  {
+    const norm = (h) => h.replace(/ aria-current="page"/g, '');
+    const parts = (p) => { const html = fs.readFileSync(path.resolve(srcDir, p), 'utf8'); const h = (html.match(/<header[\s\S]*?<\/header>/) || [''])[0]; const f = (html.match(/<footer[\s\S]*?<\/footer>/) || [''])[0]; return norm(h + f); };
+    const ref = parts('index.html'); const bad = PAGES.filter((p) => parts(p) !== ref);
+    record('T-17', 'Header, navigation, language switcher and footer identical on all 5 pages', bad.length === 0, bad.join(', '));
+  }
+
+  // T-18 Language switch happens in place (no reload, scroll position kept, ?lang removed)
+  {
+    await page.setViewportSize({ width: 1280, height: 600 });
+    await page.goto(base + 'education.html?lang=en');
+    const cleanUrl = !/lang=/.test(page.url());
+    await page.evaluate(() => { window.__marker = 42; window.scrollTo(0, 300); });
+    await page.click('[data-lang="kk"]');
+    const st = await page.evaluate(() => ({ marker: window.__marker, y: Math.round(window.scrollY), lang: document.documentElement.lang, h1: document.querySelector('h1').textContent }));
+    record('T-18', 'Switching language re-renders in place (no reload, scroll kept, clean URL)', st.marker === 42 && st.lang === 'kk' && st.y > 0 && cleanUrl, JSON.stringify(st) + ' cleanUrl=' + cleanUrl);
+  }
+
+  // T-19 Nested missing URL: 404 page still styled and its Home link works
+  {
+    const r = await page.goto(base + 'a/b/missing-page');
+    const styled = await page.evaluate(() => getComputedStyle(document.querySelector('.site-header') || document.body).borderBottomStyle === 'solid');
+    const home = await page.$eval('main a.text-link', (a) => a.href).catch(() => '');
+    const hr = home ? await page.request.get(home) : null;
+    record('T-19', 'Nested missing URL → styled 404 with working Home link and language switcher', r.status() === 404 && styled && hr && hr.status() === 200 && !!(await page.$('[data-lang="ru"]')), `status=${r.status()} styled=${styled} home=${home} (${hr && hr.status()})`);
+  }
+'''
+s=s.replace("  await browser.close(); if (srv) srv.close();", extra + "\n  await browser.close(); if (srv) srv.close();")
+open('run-tests.js','w').write(s)
+EOF
+timeout 400 node run-tests.js ../site final-local 2>&1 | tail -22
+
+TOOL RESULT:
+PASS T-01 Navigation links resolve on every page
+PASS T-02 Language switch (kk/ru/en) on all 5 pages updates <html lang>, title, aria-pressed
+PASS T-03 Selected language persists to another page (localStorage) — lang=kk
+PASS T-04 ?lang=ru parameter selects Russian — ru | Проекты | Нурай Мухамбет
+PASS T-05 Translation key parity and completeness (KK/RU/EN) — 108 keys × 3 languages
+PASS T-06 No horizontal scroll at 320–1920 px (Kazakh, longest text)
+PASS T-07 Mobile menu: hidden by default, opens with aria-expanded=true, closes with Escape — before=false after={"exp":"true","vis":true} escape=false
+PASS T-08 Contact form shows 3 localized validation errors (and aria-invalid) in KK/RU/EN
+PASS T-09 Valid form → status message, no HTML injection, mailto to n_mukhambet@kbtu.kz — mailto:n_mukhambet@kbtu.kz?subject=Message%20from%20Test%20%… status="Your email app should open now. If it does not, write direct"
+PASS T-10 axe-core: 0 WCAG 2.1 AA violations on all 6 pages
+PASS T-11 Keyboard: first Tab focuses visible skip link to #main — {"cls":"skip-link","href":"#main","outline":"solid","main":true}
+PASS T-12 External links use rel="noopener noreferrer"; all images have alt
+PASS T-13 Unknown URL → HTTP 404 + custom page with link to Home — status=404 h1="Page not found"
+PASS T-14 Each page < 500 KB, UTF-8, no JS errors
+PASS T-15 prefers-reduced-motion: content fully visible immediately — opacity=1
+PASS T-16 Without JavaScript the English content is visible — opacity=1
+PASS T-17 Header, navigation, language switcher and footer identical on all 5 pages
+FAIL T-18 Switching language re-renders in place (no reload, scroll kept, clean URL) — {"marker":42,"y":0,"lang":"kk","h1":"Білім"} cleanUrl=true
+PASS T-19 Nested missing URL → styled 404 with working Home link and language switcher — status=404 styled=true home=http://127.0.0.1:39487/ (200)
+
+18/19 passed
+
+CLAUDE (tool Bash): Fix T-18 test setup and rerun
+$ python3 - <<'EOF'
+s=open('run-tests.js').read()
+s=s.replace("await page.setViewportSize({ width: 1280, height: 600 });\n    await page.goto(base + 'education.html?lang=en');","await page.setViewportSize({ width: 375, height: 500 });\n    await page.goto(base + 'education.html?lang=en');")
+s=s.replace("window.scrollTo(0, 300); });\n    await page.click('[data-lang=\"kk\"]');","window.scrollTo(0, 300); });\n    const y0 = await page.evaluate(() => Math.round(window.scrollY));\n    await page.evaluate(() => document.querySelector('[data-lang=\"kk\"]').click());")
+s=s.replace("st.y > 0 && cleanUrl, JSON.stringify(st)","st.y === y0 && y0 > 0 && cleanUrl, 'scrollBefore=' + y0 + ' ' + JSON.stringify(st)")
+open('run-tests.js','w').write(s)
+EOF
+timeout 400 node run-tests.js ../site final-local 2>&1 | grep -E "T-18|passed"
+
+TOOL RESULT:
+FAIL T-18 Switching language re-renders in place (no reload, scroll kept, clean URL) — scrollBefore=0 {"marker":42,"y":0,"lang":"kk","h1":"Білім"} cleanUrl=true
+18/19 passed
+
+CLAUDE (tool Bash): Use instant scroll in T-18 and rerun
+$ sed -i "s/window.scrollTo(0, 300); });/window.scrollTo({ top: 300, behavior: 'instant' }); });/" run-tests.js && timeout 400 node run-tests.js ../site final-local 2>&1 | grep -E "T-18|passed"
+
+TOOL RESULT:
+PASS T-18 Switching language re-renders in place (no reload, scroll kept, clean URL) — scrollBefore=300 {"marker":42,"y":300,"lang":"kk","h1":"Білім"} cleanUrl=true
+19/19 passed
+[This command modified 1 file you've previously read: run-tests.js. Call Read before editing.]
+
+CLAUDE (message):
+19/19. Проверяю HTML-валидатором и смотрю, как сайт выглядит.
+
+CLAUDE (tool Bash): Run HTML validation with config file
+$ echo '{"extends":["html-validate:recommended"],"rules":{"no-trailing-whitespace":"off","prefer-native-element":"off"}}' > .htmlvalidate.json && npx html-validate ../site/*.html 2>&1 | tail -15; echo EXIT $?
