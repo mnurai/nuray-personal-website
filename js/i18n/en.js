@@ -16,6 +16,7 @@ window.I18N.en = {
   },
 
   nav: {
+    brand: 'Nuray Mukhambet, home page',
     home: 'Home',
     education: 'Education',
     activities: 'Activities',
@@ -52,7 +53,7 @@ window.I18N.en = {
   education: {
     eyebrow: 'Learning',
     title: 'Education',
-    kbtu: 'KBTU — Kazakh-British Technical University',
+    kbtu: 'KBTU (Kazakh-British Technical University)',
     kbtuDetail: 'School of Information Technology and Engineering (SITE) · Information Systems · 3rd year · studying since 2024',
     school: 'Nazarbayev Intellectual School (NIS)',
     schoolDetail: 'Taldykorgan',
@@ -65,7 +66,7 @@ window.I18N.en = {
     calculus: 'Calculus',
     calculusDesc: 'Limits, derivatives and integrals of functions of one variable.',
     discrete: 'Discrete Mathematics',
-    discreteDesc: 'Logic, sets, combinatorics and graphs — the mathematics behind computing.',
+    discreteDesc: 'Logic, sets, combinatorics and graphs: the mathematics behind computing.',
     databases: 'Databases',
     databasesDesc: 'Relational data modelling, SQL queries and database design.',
     oop: 'Object-Oriented Programming',
@@ -100,7 +101,7 @@ window.I18N.en = {
     umayTitle: 'UMAY website',
     umay: 'Website for a medical company with a news section managed through an admin panel.',
     umayRole: 'I built the whole site myself: pages, news admin panel and serverless functions.',
-    private: 'Private client repository — no public link',
+    private: 'Private client repository, no public link',
     personalTitle: 'This personal website',
     personal: 'A minimalist personal website in Kazakh, Russian and English, built with an AI coding assistant and reviewed by me.',
     open: 'View code on GitHub →',
@@ -117,7 +118,9 @@ window.I18N.en = {
     send: 'Open email app',
     success: 'Your email app should open now. If it does not, write directly to n_mukhambet@kbtu.kz.',
     privacyTitle: 'Privacy',
-    privacy: 'This website uses no cookies, analytics or trackers. The form does not send or store anything on a server — it only opens your email app. Your language choice is saved in your browser (localStorage). I publish only information I am comfortable sharing.',
+    privacy: 'This website itself does not use analytics, tracking scripts or advertising cookies. The hosting provider may use essential technical cookies for security purposes. The form does not send or store anything on a server, it only opens your email app. Your language choice is saved in your browser (localStorage). I publish only information I am comfortable sharing.',
+    mailSubject: 'Message from',
+    mailFrom: 'From:',
     errors: {
       name: 'Please enter your name.',
       email: 'Please enter a valid email address.',
