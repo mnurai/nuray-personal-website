@@ -53,13 +53,13 @@ A minimalist, three-language (Kazakh / Russian / English) personal website for *
 | ID | Category | Requirement (measurable) |
 |---|---|---|
 | NFR-01 | Responsiveness | Layout works without horizontal scrolling from 320 px to 1920 px width. |
-| NFR-02 | Usability | Any page is reachable from any other page in ≤ 1 click; language switch in 1 click. |
+| NFR-02 | Usability | On desktop any page is reachable from any other page in 1 click (on mobile: 2 taps, menu + link); language switch in 1 click. |
 | NFR-03 | Accessibility | WCAG 2.1 AA basics: semantic landmarks, alt text, labels, visible focus, contrast ≥ 4.5:1, skip link; Lighthouse Accessibility ≥ 90. |
 | NFR-04 | Privacy | No phone, home address, grades, student ID or documents are published; the site itself sets no analytics, tracking or advertising cookies (the host may set essential security cookies). |
 | NFR-05 | Security | Site served over HTTPS; no secrets in source; form input validated and never inserted as HTML; external links use `rel="noopener noreferrer"`. |
 | NFR-06 | Performance | Total page weight < 500 KB; Lighthouse Performance ≥ 85 on mobile; images compressed; no heavy frameworks. |
 | NFR-07 | Maintainability | Translations stored in one file per language with identical keys; shared CSS variables; README + AGENTS.md describe conventions. |
-| NFR-08 | Compatibility | Works in latest Chrome, Firefox, Safari/WebKit and Edge; animations respect `prefers-reduced-motion`. |
+| NFR-08 | Compatibility | Works in current Chrome, Safari (iOS) and other modern browsers; animations respect `prefers-reduced-motion`. Verification: Chromium (automated) and Chrome desktop + Safari iOS (manual); Firefox and Edge not tested, so this requirement is partially verified. |
 | NFR-09 | Encoding | All files UTF-8; Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і) render correctly on the deployed site. |
 
 ## 1.8 User stories and acceptance criteria
@@ -103,7 +103,7 @@ A minimalist, three-language (Kazakh / Russian / English) personal website for *
 | B-09 | Automated checks (i18n key parity, links, HTML validation) | NFR-07 | Should | 2 |
 | B-10 | Deployment to InfinityFree + HTTPS | NFR-05 | Must | 2 |
 | B-11 | Animations (fade-in on scroll) | Enhancement | Could | 2 |
-| B-12 | Authentication / private photo area | optional | Won't (this release) |, |
+| B-12 | Authentication / private photo area | optional | Won't (this release) | - |
 
 **Iteration 1 (Prototype):** B-01 - B-05 generated with bolt.new from the requirements and design.
 **Iteration 2 (Quality & Launch):** B-06 - B-11, testing, agentic review, deployment.

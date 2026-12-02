@@ -5,8 +5,8 @@
 |---|---|---|
 | bolt.new (free plan) | Planning, first implementation, debugging, agentic code review | "Standard" model setting; the underlying model name is not shown in the bolt UI |
 | Claude in Cowork (Anthropic) | Test-suite generation, refactoring, translation review support, documentation drafting | claude-opus-5-5 |
-| GitHub (web interface) | Repository, commits, release tag |, |
-| InfinityFree File Manager | Deployment (Upload & Extract) |, |
+| GitHub (web interface) | Repository, commits, release tag | - |
+| InfinityFree File Manager | Deployment (Upload & Extract) | - |
 
 ## 4.2 Initial prompt and first usable output
 The exact initial build prompt is reproduced in `docs/ai-evidence/02_implementation.txt` (and in 03_AI_Evidence.pdf, exchange 2). It was preceded by a planning prompt (exchange 1) containing the requirements and design from T1-T3 (context engineering: scope, constraints, file map, requirement IDs, content facts).
@@ -32,7 +32,7 @@ The first usable output (bolt.new "Version 1", 29 Nov 2026 19:34) contained 6 HT
 | Generic subject descriptions ("Core concepts for writing programs") | Rewritten to be specific to the course content |
 | Kazakh grammar errors ("Мухамбеттың"), school-level term "Сыныптан тыс" | Corrected by the author (see T5) |
 | `every()` validation stopped at the first invalid field (regression in v3) | Fixed: all fields validated, focus moves to first error |
-| No secrets, API keys, trackers or unnecessary packages were found |, |
+| No secrets, API keys, trackers or unnecessary packages were found | - |
 
 ## 4.5 Final structure
 ```

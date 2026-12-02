@@ -13,7 +13,7 @@ Every page: header (logo/name, nav, language switcher KK|RU|EN), main, footer.
 Diagram source: `docs/diagrams/sitemap.mmd`.
 
 ## 3.2 Low-fidelity wireframes
-Desktop (≥ 860 px) and mobile (< 860 px) wireframes are in `docs/wireframes/wireframe-desktop.png` and `wireframe-mobile.png` (rendered from `wireframes.html`).
+Desktop (> 760 px) and mobile (≤ 760 px) wireframes are in `docs/wireframes/wireframe-desktop.png` and `wireframe-mobile.png` (rendered from `wireframes.html`).
 
 ```
 DESKTOP                                          MOBILE
@@ -41,7 +41,7 @@ DESKTOP                                          MOBILE
 - **Server config:** `.htaccess` → force HTTPS, `ErrorDocument 404 /404.html`, UTF-8 default charset, basic security headers.
 
 ## 3.4 Navigation
-A single top navigation bar with 5 links appears on every page; the current page is marked with `aria-current="page"`. On screens < 860 px the links collapse behind a menu button (`aria-expanded`, `aria-controls`). Every page is ≤ 1 click from every other page. The footer repeats GitHub and email links.
+A single top navigation bar with 5 links appears on every page; the current page is marked with `aria-current="page"`. On screens of 760 px or less the links collapse behind a menu button (`aria-expanded`, `aria-controls`). On desktop every page is 1 click from every other page; on mobile it takes 2 taps (open menu, choose link). The footer repeats GitHub and email links.
 
 ## 3.5 Language-switching mechanism
 1. On load, `i18n.js` resolves language: `?lang=` URL parameter → `localStorage.lang` → browser `navigator.language` (kk/ru) → default `en`.

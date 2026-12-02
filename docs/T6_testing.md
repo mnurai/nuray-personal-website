@@ -4,7 +4,7 @@
 - **Automated:** `tests/run-tests.js` (Playwright/Chromium + axe-core 4.10), 19 tests, run against an Apache-like static server (no extensionless rewrites, custom 404) so results match InfinityFree. HTML validated with `html-validate` (recommended rules), JS syntax with `node --check`.
 - **Deployed-site checks:** executed in Chrome on https://nuray-mukhambet.freedev.app (status of every page/asset, language switching, form validation, nested 404, HTTPS, UTF-8, Kazakh characters), screenshots in `docs/ai-evidence/screenshots/1x_*`.
 - **Manual user testing:** classmate Kairat Daniyarbekov, iPhone 15 / Safari, 9-step checklist, two rounds (prototype and final).
-- **Browser compatibility:** Chromium (automated), Chrome desktop (deployed), Safari iOS (manual tester). Firefox/WebKit engines were not available in the test environment, recorded as a limitation.
+- **Browser compatibility:** Chromium (automated), Chrome desktop (deployed), Safari iOS (manual tester). Firefox and Edge were not tested (no Firefox/WebKit engine in the test environment; Edge was not available to the author), so NFR-08 is recorded as partially verified.
 
 ## 6.2 Test results across releases
 | ID | Test | v1 (bolt) | v3 (bolt debug) | Final (local) | Final (deployed) |
@@ -18,16 +18,16 @@
 | T-07 | Mobile menu: hidden, opens (aria-expanded), Escape closes | FAIL (Escape) | PASS | PASS | PASS (manual) |
 | T-08 | 3 localized validation errors + aria-invalid in KK/RU/EN | FAIL (no aria-invalid) | FAIL (only first field validated, regression) | PASS | PASS (screenshot 12) |
 | T-09 | Valid form → exact mailto URL captured (recipient, decoded subject and body), status message, no HTML injection | PASS* | PASS* | PASS | PASS (manual) |
-| T-10 | axe-core WCAG 2.1 A/AA: 0 violations on 6 pages | PASS | PASS | PASS |, |
-| T-11 | Skip link is first focus target, visible focus | PASS | PASS | PASS |, |
-| T-12 | `rel="noopener noreferrer"`, all images have alt | FAIL (no noreferrer) | PASS | PASS |, |
+| T-10 | axe-core WCAG 2.1 A/AA: 0 violations on 6 pages | PASS | PASS | PASS | - |
+| T-11 | Skip link is first focus target, visible focus | PASS | PASS | PASS | - |
+| T-12 | `rel="noopener noreferrer"`, all images have alt | FAIL (no noreferrer) | PASS | PASS | - |
 | T-13 | Unknown URL → HTTP 404 custom page | PASS | PASS | PASS | PASS |
 | T-14 | Page < 500 KB, UTF-8, no JS errors | PASS | PASS | PASS (max ≈ 150 KB) | PASS (UTF-8) |
-| T-15 | prefers-reduced-motion shows content | PASS | PASS | PASS |, |
-| T-16 | Content visible without JavaScript | FAIL (opacity 0) | PASS | PASS |, |
-| T-17 | Header/nav/footer identical on all pages |, |, | PASS |, |
-| T-18 | In-place language switch (no reload, scroll kept, clean URL) |, |, | PASS | PASS |
-| T-19 | Nested missing URL → styled 404, working Home link, language switcher |, | FAIL (relative link) | PASS | PASS (screenshot 13) |
+| T-15 | prefers-reduced-motion shows content | PASS | PASS | PASS | - |
+| T-16 | Content visible without JavaScript | FAIL (opacity 0) | PASS | PASS | - |
+| T-17 | Header/nav/footer identical on all pages | - | - | PASS | - |
+| T-18 | In-place language switch (no reload, scroll kept, clean URL) | - | - | PASS | PASS |
+| T-19 | Nested missing URL → styled 404, working Home link, language switcher | - | FAIL (relative link) | PASS | PASS (screenshot 13) |
 | **Total** | | **11/16** | **15/16 (+T-19 fail)** | **19/19** | all executed checks pass |
 
 \* In v1 and v3, T-09 only checked that the email address appeared in the status message (weak oracle, found by an independent AI review, see T7 7.3). Since v1.0.1 the test captures the real `mailto:` navigation through the Chrome DevTools Protocol and checks recipient, subject and body.
@@ -47,11 +47,11 @@ Additional automated checks (final): `html-validate` 0 errors on 6 pages; `node 
 | AC-08 375 px: no horizontal scroll, menu button, readable | NFR-01, FR-11 | T-06, T-07, manual (iPhone 15) | Pass |
 | AC-09 Keyboard: skip link, visible focus, labelled controls | NFR-03 | T-10, T-11 | Pass |
 | AC-10 Unknown URL → helpful 404 | FR-12 | T-13, T-19 | Pass |
-|, | NFR-04 Privacy | content check against T2 classification | Pass |
-|, | NFR-06 Performance | T-14 | Pass |
-|, | NFR-07 Maintainability | T-05, T-17, readable code | Pass |
-|, | NFR-08 Compatibility / reduced motion | T-15, T-16, manual Safari | Pass (Chromium + Safari only) |
-|, | NFR-09 Encoding | T-14, deployed screenshots | Pass |
+| - | NFR-04 Privacy | content check against T2 classification | Pass |
+| - | NFR-06 Performance | T-14 | Pass |
+| - | NFR-07 Maintainability | T-05, T-17, readable code | Pass |
+| - | NFR-08 Compatibility / reduced motion | T-15, T-16, manual Safari | Partially verified (Chromium, Chrome, Safari iOS; Firefox and Edge not tested) |
+| - | NFR-09 Encoding | T-14, deployed screenshots | Pass |
 
 ## 6.4 Defect log
 | ID | Found by | Description | Root cause | Fix | Verified |
@@ -61,10 +61,10 @@ Additional automated checks (final): `html-validate` 0 errors on 6 pages; `node 
 | D-03 | T-07 | Escape does not close menu | Missing handler | keydown handler, focus returns to button | T-07 |
 | D-04 | T-08 | No aria-invalid/aria-describedby | Missing attributes | Added | T-08 |
 | D-05 | T-12 | `noreferrer` missing | Generated as `rel="noopener"` | Added | T-12 |
-| D-06 | Author review | localStorage without try/catch |, | Wrapped | Code review |
+| D-06 | Author review | localStorage without try/catch | - | Wrapped | Code review |
 | D-07 | T-08 (v3) | Only first invalid field shows error | `fields.every(validate)` short-circuits (regression introduced by AI fix) | `FIELDS.map(validate)` | T-08 |
 | D-08 | Agentic review R2, T-19 | 404 Home link relative → broken on nested URLs | bolt kept it relative in v3 | `href="/"`, absolute assets in 404 | T-19 local + deployed |
-| D-09 | Agentic review R1 | 404 page had no language switcher / navigation |, | Shared header added | T-19 |
+| D-09 | Agentic review R1 | 404 page had no language switcher / navigation | - | Shared header added | T-19 |
 | D-10 | Deployed check | Browser served old cached JS after redeploy | No cache headers | `Cache-Control: no-cache` for html/css/js | Hard reload + headers |
 | D-11 | Author review | Wrong school name, Kazakh grammar errors | AI repeated input / machine translation | Corrected (T5) | Manual |
 | D-13 | Independent AI review | Logo `aria-label` stayed English after switching language | Hard-coded attribute | New key `nav.brand` via `data-i18n-attr` | T-05, manual |

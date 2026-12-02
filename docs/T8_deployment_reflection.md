@@ -10,7 +10,7 @@
 | Prototype deploy | 29 Nov 2026 (bolt v1), revealed D-01 (navigation 404) |
 | Launch date | 1 Dec 2026 |
 | Release tags | `v1.0.0` (first launch) and `v1.0.1` (final: fixes from the independent review, 1 Dec 2026) |
-| Final commit | the commit tagged `v1.0.1` (see GitHub releases and 04_Demo.txt) |
+| Final commit | the latest commit on main (see 04_Demo.txt); the deployed site equals release tag `v1.0.1` |
 | Repository | https://github.com/mnurai/nuray-personal-website |
 | bolt.new project | "Personal Website Planning", https://bolt.new/p/73308509 (internal id sb1-tocwrfmf), preview https://personal-website-pla-yf6e.bolt.host |
 
@@ -24,7 +24,7 @@
 ## 8.3 Hosting limitations
 - PHP `mail()` is disabled on the free plan → the contact form uses `mailto:` (needs a mail app on the visitor's device).
 - InfinityFree injects a JavaScript browser check for non-browser clients, so command-line tools (curl) cannot test the live site; tests were run in a real browser.
-- Free hosting has daily hit limits and no SLA; the File Manager is the only deployment path (no CI/CD).
+- Free hosting has daily hit limits and no SLA; this project was deployed with the File Manager (FTP is also available but was not used; no CI/CD).
 - Some InfinityFree default files (`index2.html`, placeholder file) remain in `htdocs/`; they are not linked from the site.
 
 ## 8.4 Reflection
