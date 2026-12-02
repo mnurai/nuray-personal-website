@@ -21,12 +21,12 @@ Chat response (complete text):
 > JavaScript syntax and translation consistency checks passed. The site is static-hosting compatible and does not use Bolt Database because the contact form intentionally sends no data to a server.
 
 Generated files (the "first usable output"): index.html, education.html, activities.html, projects.html, contact.html, 404.html, .htaccess, favicon.svg, css/style.css, js/i18n.js, js/main.js, js/contact.js, js/i18n/{kk,ru,en}.js, assets/nuray.jpg.
-The exact files are preserved unchanged in the first 5 commits of the repository (f10e160 … 9c4d609), only with the bolt.host hosting badge/OG tags (added by bolt's hosting, not by the generator) removed.
+These files are in the first 5 commits of the repository (f10e160 ... 9c4d609). They were exported from bolt.host, so they contain the host's link rewriting described below; the bolt.host badge and OG tags (added by the hosting, not by the generator) were removed.
 
-Observed problems in the first output (found by the author — see evidence/tests/results-v1.json):
-- No package.json, so bolt's preview showed "No preview available" and bolt Publish failed ("Deployment failed") — fixed manually in bolt's terminal by adding a package.json with a `build` script that copies the static files to `dist/`.
+Observed problems in the first output (found by the author, see evidence/tests/results-v1.json):
+- No package.json, so bolt's preview showed "No preview available" and bolt Publish failed ("Deployment failed"), fixed manually in bolt's terminal by adding a package.json with a `build` script that copies the static files to `dist/`.
 - All JS and CSS were emitted minified on one line, despite "keep code compact and commented".
-- Internal links are extensionless (`/education`). They work on bolt.host (Netlify pretty URLs) but return 404 on Apache/InfinityFree (confirmed on the deployed prototype).
+- Navigation returned 404 on InfinityFree (D-01). This was NOT a defect of the generated code: bolt's source used correct `education.html` links, but the copy exported from bolt.host had been rewritten by the host (Netlify "pretty URLs") to `/education`, which Apache cannot serve. Fixed by exporting the unmodified source.
 - Subject descriptions requested in the prompt ("1 line each") were not generated (FR-05 incomplete).
 - Content is hidden (opacity 0) when JavaScript is disabled; mobile menu does not close with Escape; no aria-invalid on invalid fields; external links lack `noreferrer`.
 - Kazakh text contains grammatical errors (e.g. "Мухамбеттың" instead of "Мухамбеттің"; "Сыныптан тыс" is a school term), and "Қызмет"/"Занятия" are poor labels for "Activities".
