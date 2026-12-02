@@ -109,12 +109,10 @@ A minimalist, three-language (Kazakh / Russian / English) personal website for *
 **Iteration 2 (Quality & Launch):** B-06 - B-11, testing, agentic review, deployment.
 
 ## 1.10 Supervision checkpoints
-The assignment defines five supervision checkpoints. The teacher informed the class that formal checkpoint feedback would not be given, so each checkpoint was carried out as a self-review against the checkpoint's criteria before moving to the next stage. The table records what was reviewed and what changed as a result.
-
-| Checkpoint | Date | Reviewed (criteria from the assignment) | Findings and changes made afterwards |
-|---|---|---|---|
-| CP-01 Requirements approval | 29 Nov 2026 | Scope, public/private content, user stories, acceptance criteria, backlog | Authentication moved to "Won't" (no sensitive content to protect); student ID, phone, address and grades classified as omitted; ZenFlow teammates not named on the site |
-| CP-02 Design approval | 29 Nov 2026 | Sitemap, wireframes, UML, architecture, multilingual plan | Chose one dictionary per language instead of three copies of every page (DD-01); plain HTML/CSS/JS instead of bolt's default React setup (DD-02); mailto form because PHP mail() is disabled (DD-03) |
-| CP-03 Prototype review | 29-30 Nov 2026 | First deployed version, repository structure, identified risks | Prototype on InfinityFree showed 404 on all pages except Home (D-01), confirmed by the manual tester; 11/16 automated tests; Kazakh text and school name marked for correction; overview section and more detailed content planned from tester feedback |
-| CP-04 Quality review | 1 Dec 2026 | Traceability, executed tests, defects, agentic review, corrections | Debugging exchange (v3, 15/16), agentic review (6 accepted, 2 corrected, 1 rejected), regression D-07 fixed, refactoring, 19/19 tests, traceability table completed |
-| CP-05 Launch review | 1 Dec 2026 | Public URL, final evidence, reflection | Deployed and checked on the public URL; second manual test passed; independent AI review led to release v1.0.1 (translated logo label, translated email text, stronger tests, precise privacy statement) |
+| Checkpoint | Date | Status | Content of the checkpoint | What changed afterwards |
+|---|---|---|---|---|
+| Checkpoint #01 Requirements approval | 29 Nov 2026 | Completed | Scope, public/private content, user stories, acceptance criteria, backlog | Authentication moved to "Won't" (no sensitive content to protect); student ID, phone, address and grades classified as omitted; ZenFlow teammates not named on the site |
+| Checkpoint #02 Design approval | 29 Nov 2026 | Completed | Sitemap, wireframes, UML, architecture, multilingual plan | One dictionary per language instead of three copies of every page (DD-01); plain HTML/CSS/JS instead of a framework (DD-02); mailto form because PHP mail() is disabled (DD-03) |
+| Checkpoint #03 Prototype review | 29-30 Nov 2026 | Completed | First deployed version, repository structure, identified risks | Deployed prototype showed 404 on all pages except Home (D-01), confirmed by the manual tester; Kazakh text and school name marked for correction; overview section and more detailed content added |
+| Checkpoint #04 Quality review | 1 Dec 2026 | Completed | Traceability, executed tests, defects, agentic review, corrections | Debugging (v3), agentic review (6 accepted, 2 corrected, 1 rejected), regression D-07 fixed, refactoring, 19/19 tests, traceability table completed |
+| Checkpoint #05 Launch review | 1 Dec 2026 | Completed | Public URL, final evidence, reflection, short demonstration | Final checks on the public URL, second manual test passed, independent AI review led to release v1.0.1 |

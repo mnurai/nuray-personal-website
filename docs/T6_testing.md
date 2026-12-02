@@ -87,5 +87,5 @@ Additional automated checks (final): `html-validate` 0 errors on 6 pages; `node 
 | Authentication | Not implemented (no protected content), no attack surface |
 | Headers | `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN`, `Permissions-Policy`, `Options -Indexes` |
 | Graceful failure | No-JS → English content and visible navigation; blocked localStorage → language not remembered but site works; missing translation key → English fallback + console warning; old browsers without IntersectionObserver → content shown immediately; unknown URL → styled 404 |
-| Backup | Source in GitHub (public) + bolt.new project + release zip `site-v1.0.1.zip` attached to the GitHub release and included in 02_Source.zip |
+| Backup | Source in GitHub (public) + bolt.new project + release zip `site-v1.0.1.zip` attached to the GitHub release v1.0.1 |
 | Privacy | No analytics, tracking scripts or advertising cookies from the site; only `localStorage["lang"]`. InfinityFree's browser check may set an essential security cookie (outside the site's control) |
