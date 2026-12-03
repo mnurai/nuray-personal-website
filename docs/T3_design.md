@@ -1,35 +1,38 @@
 # T3. Software Design and UML
 
-## 3.1 Sitemap
+## 3.1 Sitemap (v1.1.0)
 ```
-/ (index.html) ── Home: intro, photo, quick links, future plans
-├── education.html ── KBTU, major, high school, completed subjects
-├── activities.html ── hobbies, achievements, extracurricular
-├── projects.html ── projects and skills
-├── contact.html ── contact form, links, privacy statement
+/ (index.html) ── Home: positioning, key facts, focus areas, recent projects, experience preview, future plan
+├── education.html ── KBTU (degree, school, dates), NIS, completed coursework
+├── activities.html ── "Experience": work, volunteering, honours, beyond work (hobbies)
+├── projects.html ── case studies (overview, role, stack, link) and skills
+├── contact.html ── email, GitHub, contact form, privacy statement
 └── 404.html ── error page (served by .htaccess ErrorDocument)
-Every page: header (logo/name, nav, language switcher KK|RU|EN), main, footer.
+Every page: header (NM mark + name, nav, language switcher KK|RU|EN), main, footer (name, email, contact, privacy, GitHub).
 ```
-Diagram source: `docs/diagrams/sitemap.mmd`.
+Diagram source: `docs/diagrams/sitemap.mmd`. The file name `activities.html` is kept so that links and tests stay stable; its navigation label is "Experience".
 
 ## 3.2 Low-fidelity wireframes
-Desktop (> 760 px) and mobile (≤ 760 px) wireframes are in `docs/wireframes/wireframe-desktop.png` and `wireframe-mobile.png` (rendered from `wireframes.html`).
+Iteration 1 wireframes (`docs/wireframes/wireframe-desktop.png`, `wireframe-mobile.png`) were used for the first version. After the teacher's feedback the layout was redesigned; the v1.1.0 wireframes are `docs/wireframes/wireframe-v1.1-desktop.png` and `wireframe-v1.1-mobile.png` (rendered from `wireframes-v1.1.html`). Desktop is > 760 px, mobile is ≤ 760 px.
 
 ```
-DESKTOP                                          MOBILE
-+------------------------------------------+     +------------------+
-| Nuray M.   Home Edu Act Proj Contact KK RU EN | | Nuray M.  KK RU EN [≡] |
-+------------------------------------------+     +------------------+
-|  [photo]   Hi, I'm Nuray                 |     |    [photo]       |
-|            IS student at KBTU ...        |     | Hi, I'm Nuray    |
-|            [Education] [Projects]        |     | text...          |
-+------------------------------------------+     | [Education]      |
-|  Card | Card | Card  (quick sections)    |     | Card             |
-+------------------------------------------+     | Card             |
-|  Future plans                            |     | Future plans     |
-+------------------------------------------+     +------------------+
-| footer: © 2026 · GitHub · Privacy        |     | footer           |
-+------------------------------------------+     +------------------+
+DESKTOP (v1.1.0)                                   MOBILE (v1.1.0)
++--------------------------------------------+     +--------------------+
+| [NM] Nuray Mukhambet  Home Edu Exp Proj Contact [Қаз|Рус|Eng] | | [NM]  [≡] [Қаз|Рус|Eng] |
++--------------------------------------------+     +--------------------+
+| EYEBROW                          [portrait] |     | EYEBROW            |
+| Name (serif)                                |     | Name (serif)       |
+| Positioning + intro + future plan           |     | Positioning, intro |
+| [View case studies] [Get in touch]          |     | [buttons]          |
++--------------------------------------------+     | [portrait]         |
+| 2024-2028 | 3 projects | IELTS 7.5 | 2023   |     | facts 2 x 2        |
++--------------------------------------------+     +--------------------+
+| Focus areas: 01 | 02 | 03                   |     | 01 / 02 / 03       |
+| Recent projects (rows: title, type, text)   |     | project rows       |
+| Work and leadership (rows)                  |     | experience rows    |
+| [dark band] Let's talk        [Contact me]  |     | Let's talk         |
+| footer: name · email · Contact · Privacy · GitHub | | footer        |
++--------------------------------------------+     +--------------------+
 ```
 
 ## 3.3 Architecture
@@ -37,7 +40,7 @@ DESKTOP                                          MOBILE
 - **Pages:** each page is a semantic HTML file (`header`, `nav`, `main`, `section`, `footer`) with the same header/footer markup. English text is written in the HTML as a no-JS fallback.
 - **Content layer:** `js/i18n/en.js`, `ru.js`, `kk.js`, each defines `window.I18N.<lang> = { key: "text" }` with identical keys (content separated from presentation).
 - **Logic layer:** `js/i18n.js` (language engine), `js/main.js` (mobile menu, active nav link, scroll animations, current year), `js/contact.js` (form validation + mailto).
-- **Presentation layer:** `css/style.css` with CSS custom properties (colours, spacing, fonts), mobile-first media queries.
+- **Presentation layer:** `css/style.css` with CSS custom properties (colours, spacing, fonts), mobile-first media queries; self-hosted fonts in `fonts/` (Inter for text, Noto Serif for headings; Kazakh letters are a separate small subset loaded only when needed through `unicode-range`).
 - **Server config:** `.htaccess` → force HTTPS, `ErrorDocument 404 /404.html`, UTF-8 default charset, basic security headers.
 
 ## 3.4 Navigation
@@ -132,12 +135,15 @@ classDiagram
 | DD-02 | Plain HTML/CSS/JS, no framework, no build step | React/Vite (bolt default), Bootstrap/Tailwind | + tiny pages, upload directly to InfinityFree, no dependencies to audit. − Header/footer markup repeated on 6 pages (accepted; documented in AGENTS.md). |
 | DD-03 | Contact form opens `mailto:` instead of server-side sending | PHP `mail()` (disabled on InfinityFree free plan), third-party form service (Formspree) | + no secrets, no third-party data processor, no spam endpoint. − Requires a mail client on the visitor's device; email address is visible. |
 | DD-04 | No authentication | Login area for private photos | + no attack surface; brief says cosmetic login gets no credit and no sensitive content needs protection. − No private area. |
+| DD-05 | Self-hosted open-licence fonts (Inter + Noto Serif) instead of the system font stack (v1.1.0) | System fonts; Google Fonts CDN | + consistent professional typography on every device, Kazakh glyphs guaranteed, no third-party request (privacy statement stays true). − About 130 KB of font files (subset; Kazakh glyphs only about 9 KB), still within the 500 KB page budget. |
+| DD-06 | Keep `activities.html` as the file name but label the page "Experience" (v1.1.0) | Rename to `experience.html` | + no broken links, bookmarks or tests; − file name and label differ (documented here and in AGENTS.md). |
 
 ## 3.9 Reuse and licences
 | Component | Source | Licence |
 |---|---|---|
 | Own HTML/CSS/JS (generated with bolt.new, edited by author) | this repo | MIT (see LICENSE) |
-| System font stack | OS fonts | no distribution |
+| Inter (variable, Latin/Cyrillic + Kazakh subset) | @fontsource-variable/inter (rsms/inter) | SIL OFL 1.1 (`fonts/Inter-OFL.txt`) |
+| Noto Serif (variable, Latin/Cyrillic + Kazakh subset) | @fontsource-variable/noto-serif (Google Noto) | SIL OFL 1.1 (`fonts/NotoSerif-OFL.txt`) |
 | Inline SVG icons (GitHub, mail, arrow) | drawn as simple paths for this site; GitHub mark shape follows GitHub logo guidelines for linking to profile | used only as link icon |
 | Mermaid (for rendering diagrams in docs only) | mermaid-js | MIT |
 No npm runtime dependencies ship to production.
