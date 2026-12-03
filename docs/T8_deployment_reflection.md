@@ -8,9 +8,9 @@
 | HTTPS | Yes, certificate active; `.freedev.app` is HSTS-preloaded; `.htaccess` redirects HTTP to the HTTPS host |
 | Upload method | InfinityFree File Manager → *Upload & Extract* of the release zip into `htdocs/` |
 | Prototype deploy | 29 Nov 2026 (bolt v1), revealed D-01 (navigation 404) |
-| Launch date | 1 Dec 2026 |
-| Release tags | `v1.0.0` (first launch) and `v1.0.1` (final: fixes from the independent review, 1 Dec 2026) |
-| Final commit | the latest commit on main (see 04_Demo.txt); the deployed site equals release tag `v1.0.1` |
+| Launch date | 1 Dec 2026 (v1.1.0 redeployed on 3 Dec 2026) |
+| Release tags | `v1.0.0` (first launch), `v1.0.1` (fixes from the independent review, 1 Dec 2026) and `v1.1.0` (professional redesign after the teacher's feedback, 3 Dec 2026, final) |
+| Final commit | the latest commit on main (see 04_Demo.txt); the deployed site equals release tag `v1.1.0` |
 | Repository | https://github.com/mnurai/nuray-personal-website |
 | bolt.new project | "Personal Website Planning", https://bolt.new/p/73308509 (internal id sb1-tocwrfmf), preview https://personal-website-pla-yf6e.bolt.host |
 
@@ -35,5 +35,7 @@ The biggest lesson came from deployment. On InfinityFree every page except Home 
 Between the first prompt and the launch, the project changed in three ways. First, quality: 16 automated tests (later 19) turned vague "fix bugs" requests into precise ones, and the site went from 11/16 to 19/19 passing tests and zero axe-core accessibility violations. Second, content: every claim was checked against my own content inventory, translations were corrected by hand, and the home page got an overview section because my tester wanted the main information on the first page. Third, maintainability: the code was refactored into readable, commented files, the language now switches without reloading the page, and all pages are generated from one header template so that navigation cannot drift.
 
 The agentic code review was useful but not sufficient. I accepted six suggestions (for example the 404 page without a language switcher and the Host-header redirect), corrected two (I did not add `role="alert"` to every error, because screen readers would read all errors at once), and rejected one about pinning a preview tool that is never deployed. The reviewer also missed a real regression that the AI had introduced: the form only validated the first invalid field. My tests caught it.
+
+The launch was not the end. At the launch review my teacher said the site looked like a high school student's page. He was right: everything was correct, but the structure read like a questionnaire, my work at Bridge of Sales was the third bullet under "Activities", and subjects were described like a textbook. In the third iteration I kept every fact and changed how they are presented: a clear business-analyst positioning, experience first, projects as case studies. A design review by bolt.new gave me a palette, serif headings and a better focus colour, but it also suggested putting my SAT score in the key facts and showing my "availability", which I rejected.
 
 Remaining limitations: the form depends on the visitor's mail app, there is no automated testing in Firefox and Safari engines, and the free hosting has limits. My next improvement would be a server-side contact form on a host that allows email, plus a small automated deployment so that the release on InfinityFree always matches the tagged commit.

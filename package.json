@@ -1,1 +1,1 @@
-{"name":"nuray-personal-website","private":true,"scripts":{"dev":"npx --yes serve -l 5173 .","build":"rm -rf dist && mkdir dist && cp -r index.html education.html activities.html projects.html contact.html 404.html favicon.svg .htaccess css js assets dist/"}}
+{"name":"nuray-personal-website","private":true,"scripts":{"dev":"npx --yes serve -l 5173 .","build":"rm -rf dist && mkdir dist && cp -r index.html education.html activities.html projects.html contact.html 404.html favicon.svg .htaccess css js fonts assets dist/"}}

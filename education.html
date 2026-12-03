@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>document.documentElement.classList.add('js');</script>
   <title>Education | Nuray Mukhambet</title>
-  <meta name="description" content="Education and completed subjects of Nuray Mukhambet.">
+  <meta name="description" content="Academic background and completed coursework of Nuray Mukhambet, Information Systems, KBTU.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/i18n/kk.js" defer></script>
@@ -19,12 +20,12 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Nuray Mukhambet, home page" data-i18n-attr="aria-label:nav.brand">NM</a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-i18n-attr="aria-label:nav.menu">&#9776;</button>
+      <a class="brand" href="index.html" aria-label="Nuray Mukhambet, home page" data-i18n-attr="aria-label:nav.brand"><span class="brand-mark" aria-hidden="true">NM</span><span class="brand-name" data-i18n="footer.name">Nuray Mukhambet</span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-i18n-attr="aria-label:nav.menu"><span class="menu-icon" aria-hidden="true"></span></button>
       <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
         <a href="index.html" data-page-link="home" data-i18n="nav.home">Home</a>
         <a href="education.html" data-page-link="education" data-i18n="nav.education">Education</a>
-        <a href="activities.html" data-page-link="activities" data-i18n="nav.activities">Activities</a>
+        <a href="activities.html" data-page-link="activities" data-i18n="nav.activities">Experience</a>
         <a href="projects.html" data-page-link="projects" data-i18n="nav.projects">Projects</a>
         <a href="contact.html" data-page-link="contact" data-i18n="nav.contact">Contact</a>
       </nav>
@@ -37,37 +38,57 @@
   </header>
 
   <main id="main" class="container page-content">
-    <section class="reveal">
-      <p class="eyebrow" data-i18n="education.eyebrow">Learning</p>
+    <header class="page-header reveal">
+      <p class="eyebrow" data-i18n="education.eyebrow">Academic background</p>
       <h1 data-i18n="education.title">Education</h1>
+      <p class="page-intro" data-i18n="education.intro">A technical degree with a business focus: how organisations use data and software to make better decisions.</p>
+    </header>
 
-      <div class="card">
-        <h2 data-i18n="education.kbtu">KBTU (Kazakh-British Technical University)</h2>
-        <p data-i18n="education.kbtuDetail">School of Information Technology and Engineering (SITE) · Information Systems · 3rd year · studying since 2024</p>
-      </div>
+    <section class="timeline reveal" aria-label="Education">
+      <article class="timeline-item">
+        <p class="timeline-date" data-i18n="education.kbtuDates">2024 – 2028 (expected)</p>
+        <div>
+          <h2 data-i18n="education.kbtu">Kazakh-British Technical University (KBTU)</h2>
+          <p class="timeline-role" data-i18n="education.kbtuDegree">Bachelor’s programme in Information Systems</p>
+          <p class="muted" data-i18n="education.kbtuDetail">School of Information Technology and Engineering (SITE) · 3rd year</p>
+        </div>
+      </article>
+      <article class="timeline-item">
+        <p class="timeline-date" data-i18n="education.schoolStatus">Graduate</p>
+        <div>
+          <h2 data-i18n="education.school">Nazarbayev Intellectual School (NIS)</h2>
+          <p class="muted" data-i18n="education.schoolDetail">Secondary education · Taldykorgan</p>
+        </div>
+      </article>
+    </section>
 
-      <div class="card">
-        <h2 data-i18n="education.school">Nazarbayev Intellectual School (NIS)</h2>
-        <p data-i18n="education.schoolDetail">Taldykorgan</p>
-      </div>
-
-      <h2 data-i18n="education.subjectsTitle">Completed subjects</h2>
+    <section class="block reveal" aria-labelledby="subjects-title">
+      <h2 id="subjects-title" class="block-title" data-i18n="education.subjectsTitle">Completed coursework</h2>
+      <p class="muted" data-i18n="education.subjectsIntro">Core modules and what I apply from them in practice.</p>
       <ul class="subject-list">
-        <li><strong data-i18n="subjects.programming">Programming Principles</strong><span data-i18n="subjects.programmingDesc">First programming course: variables, control flow, functions and basic algorithms.</span></li>
-        <li><strong data-i18n="subjects.calculus">Calculus</strong><span data-i18n="subjects.calculusDesc">Limits, derivatives and integrals of functions of one variable.</span></li>
-        <li><strong data-i18n="subjects.discrete">Discrete Mathematics</strong><span data-i18n="subjects.discreteDesc">Logic, sets, combinatorics and graphs: the mathematics behind computing.</span></li>
-        <li><strong data-i18n="subjects.databases">Databases</strong><span data-i18n="subjects.databasesDesc">Relational data modelling, SQL queries and database design.</span></li>
-        <li><strong data-i18n="subjects.oop">Object-Oriented Programming</strong><span data-i18n="subjects.oopDesc">Classes, objects, inheritance and polymorphism for structuring software.</span></li>
-        <li><strong data-i18n="subjects.architecture">Computer Architecture</strong><span data-i18n="subjects.architectureDesc">How processors, memory and input/output devices work at the hardware level.</span></li>
+        <li><strong data-i18n="subjects.programming">Programming Principles</strong><span data-i18n="subjects.programmingDesc">Algorithmic thinking and writing structured, readable code.</span></li>
+        <li><strong data-i18n="subjects.calculus">Calculus</strong><span data-i18n="subjects.calculusDesc">Quantitative reasoning for modelling change and analysing data.</span></li>
+        <li><strong data-i18n="subjects.discrete">Discrete Mathematics</strong><span data-i18n="subjects.discreteDesc">Logic, sets and graphs: the basis of data structures and process modelling.</span></li>
+        <li><strong data-i18n="subjects.databases">Databases</strong><span data-i18n="subjects.databasesDesc">Relational data modelling, normalisation and SQL for reliable business data.</span></li>
+        <li><strong data-i18n="subjects.oop">Object-Oriented Programming</strong><span data-i18n="subjects.oopDesc">Designing maintainable systems with classes, encapsulation and inheritance.</span></li>
+        <li><strong data-i18n="subjects.architecture">Computer Architecture</strong><span data-i18n="subjects.architectureDesc">How processors and memory work, and how this affects software performance.</span></li>
       </ul>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <span>&copy; <span data-year>2026</span> <span data-i18n="footer.name">Nuray Mukhambet</span></span>
-      <a href="contact.html" data-i18n="footer.contact">Get in touch</a>
-      <a href="https://github.com/mnurai" target="_blank" rel="noopener noreferrer" data-i18n="footer.github">GitHub</a>
+    <div class="container footer-inner">
+      <div class="footer-id">
+        <strong data-i18n="footer.name">Nuray Mukhambet</strong>
+        <span data-i18n="footer.tagline">Information Systems · KBTU · Almaty</span>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:n_mukhambet@kbtu.kz">n_mukhambet@kbtu.kz</a>
+        <a href="contact.html" data-i18n="footer.contact">Contact</a>
+        <a href="contact.html#privacy-title" data-i18n="footer.privacy">Privacy</a>
+        <a href="https://github.com/mnurai" target="_blank" rel="noopener noreferrer" data-i18n="footer.github">GitHub</a>
+      </div>
+      <p class="footer-copy">&copy; <span data-year>2026</span></p>
     </div>
   </footer>
 </body>

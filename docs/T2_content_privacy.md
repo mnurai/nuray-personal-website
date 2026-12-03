@@ -7,7 +7,7 @@ Every text item exists in `js/i18n/kk.js`, `js/i18n/ru.js` and `js/i18n/en.js` u
 |---|---|---|---|---|---|
 | All | Navigation labels, language names, footer, skip link | ✔ | ✔ | ✔ | Author |
 | All | Page titles and meta descriptions | ✔ | ✔ | ✔ | Author |
-| Home | Name, role, introduction, future plans | ✔ | ✔ | ✔ | Author |
+| Home | Name, positioning, introduction, key facts, focus areas, experience preview, future plans | ✔ | ✔ | ✔ | Author (rewritten in a professional tone in v1.1.0; no new facts) |
 | Home | Portrait photo `assets/nuray.jpg` | alt ✔ | alt ✔ | alt ✔ | Photo of the author, provided by the author; author consents to publication |
 | Education | KBTU, School, Information Systems, 3rd year, since 2024 | ✔ | ✔ | ✔ | Author |
 | Education | NIS Taldykorgan | ✔ | ✔ | ✔ | Author |
@@ -22,7 +22,7 @@ Every text item exists in `js/i18n/kk.js`, `js/i18n/ru.js` and `js/i18n/en.js` u
 | Contact | Privacy statement | ✔ | ✔ | ✔ | Author |
 | 404 | Error message + back link | ✔ | ✔ | ✔ | Author |
 
-**External items:** Icons are inline SVG drawn for this site (no icon library). Fonts: system font stack (no external font files, no licence needed). No third-party images, certificates or logos are used. The KBTU name is used as plain text only (no logo).
+**External items:** Icons are inline SVG drawn for this site (no icon library). Fonts (since v1.1.0): Inter and Noto Serif, both under the SIL Open Font License 1.1, self-hosted in `fonts/` with their licence files (`Inter-OFL.txt`, `NotoSerif-OFL.txt`); no font CDN, so no third-party requests. No third-party images, certificates or logos are used. The KBTU name is used as plain text only (no logo).
 
 ## 2.2 Classification of personal details
 | Detail | Classification | Reason |
@@ -51,7 +51,7 @@ Every text item exists in `js/i18n/kk.js`, `js/i18n/ru.js` and `js/i18n/en.js` u
 | Risk | Assessment | Control |
 |---|---|---|
 | Oversharing | Students often publish phone, address or IDs. | Classification table above; final content checked against it before launch (test T-14). |
-| Copyright | AI and templates may copy third-party code or assets. | No external images/fonts/icon packs; inline SVG; code generated for this project and reviewed; repo under MIT licence for own code. |
+| Copyright | AI and templates may copy third-party code or assets. | No external images or icon packs; fonts are open-licence (OFL) and self-hosted with their licences; inline SVG; code generated for this project and reviewed; repo under MIT licence for own code. |
 | False claims | AI tends to invent achievements, percentages or titles ("award-winning"). | All facts given explicitly in the prompt; every generated claim checked against the content inventory; fabricated phrases removed (see AI evidence, exchange 4). |
 | Bias in generated text | AI text may be generic, exaggerated or gender-stereotyped; Kazakh machine translation can be unnatural. | Neutral, factual tone; author rewrote Kazakh text; no comparative claims about other people. |
 | Account security | Hosting, GitHub and email accounts could be taken over. | Unique strong passwords, 2FA on GitHub and email; no passwords in repo or submission; FTP credentials never committed. |

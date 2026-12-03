@@ -44,7 +44,8 @@ css/style.css             variables, mobile-first, reduced motion, no-JS fallbac
 js/i18n.js                language engine (resolve → render → setLanguage, in-place switch)
 js/main.js                menu, active link, reveal with IntersectionObserver fallback, year
 js/contact.js             validation + mailto
-js/i18n/{kk,ru,en}.js     111 keys each
+js/i18n/{kk,ru,en}.js     157 keys each (v1.1.0)
+fonts/                    Inter + Noto Serif (woff2 subsets) and their OFL licences
 tools/build_pages.py      generates the 6 pages from one header/footer template
 tests/run-tests.js        19 automated tests (Playwright + axe-core)
 docs/                     T1-T8 documents, diagrams, wireframes, AI evidence
@@ -53,7 +54,7 @@ docs/                     T1-T8 documents, diagrams, wireframes, AI evidence
 # T5. Three-language experience
 
 ## 5.1 Mechanism
-- Every visible string, button, validation message, `aria-label`, `alt`, page `<title>` and meta description has a key in `kk.js`, `ru.js`, `en.js` (also the logo's `aria-label` and the subject/sender lines of the generated email); test T-05 checks key parity (111 keys × 3) and that every `data-i18n` key exists.
+- Every visible string, button, validation message, `aria-label`, `alt`, page `<title>` and meta description has a key in `kk.js`, `ru.js`, `en.js` (also the logo's `aria-label` and the subject/sender lines of the generated email); test T-05 checks key parity (157 keys × 3 in v1.1.0; 111 in v1.0.1) and that every `data-i18n` key exists.
 - The language switcher (Қаз / Рус / Eng) is present on **all six pages including 404**; switching re-renders the page in place (no reload, same scroll position, T-18), updates `<html lang>`, title, `aria-pressed`, and is remembered (localStorage, T-03). A shared link may use `?lang=kk|ru|en` (T-04).
 - UTF-8: `<meta charset="utf-8">`, `AddDefaultCharset UTF-8` in `.htaccess`; Kazakh letters ә ғ қ ң ө ұ ү һ і verified on the deployed site (screenshots 10, 14).
 - Each language button carries its own `lang` attribute so screen readers pronounce "Қазақша"/"Русский" correctly.
@@ -71,3 +72,17 @@ docs/                     T1-T8 documents, diagrams, wireframes, AI evidence
 | contact.privacy (all) | "the owner" (3rd person) | first person ("I publish…") | Consistent voice with the rest of the site |
 | home.photoAlt | "in a city at night" | "Portrait … on a waterfront at night" | Describes the image accurately |
 Terminology is kept consistent across pages (e.g. Білім/Образование/Education always for the same section).
+
+## 4.6 Professional redesign (iteration 3, release v1.1.0)
+After the teacher's feedback ("more professional, high-level, not as a high school student") the site was repositioned as the portfolio of an aspiring business analyst. Facts were not changed; only structure, wording and visuals.
+
+| Area | v1.0.1 | v1.1.0 |
+|---|---|---|
+| Home | Name, generic interest statement, 4 overview cards, "Future plans" at the bottom | Positioning statement, intro with the 2028 career plan, key-facts strip, three focus areas, recent projects, experience preview, contact band |
+| Activities | Three equal lists (achievements, volunteering and work, hobbies) | "Experience": timeline with Bridge of Sales first, UNICEF, Almaty Marathon; honours table; hobbies as one line |
+| Education | Two cards and subject definitions ("limits, derivatives and integrals") | Timeline with degree and dates; coursework described as applied competences |
+| Projects | Cards with description and stack | Case studies: overview, my role, stack, link; skills grouped into analysis/design and development |
+| Visuals | System fonts, plain cards | Inter + Noto Serif (self-hosted), palette and focus colour from the bolt.new design review, sticky header, contact band |
+
+Who did what: Claude drafted the new structure and texts in three languages from `docs/content_facts.md`; bolt.new (Plan mode) reviewed the design and proposed the palette, type pairing and information architecture (03_AI_Evidence, exchange 10); Claude applied the accepted points; the author checked every claim and translation.
+

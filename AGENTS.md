@@ -4,7 +4,8 @@ This file tells any AI assistant (bolt.new, Claude, Copilot, …) how to work on
 
 ## Scope
 Static, trilingual (Kazakh `kk`, Russian `ru`, English `en`) personal website of **Nuray Mukhambet** (KBTU, Information Systems).
-Pages: `index.html` (home + future plans), `education.html`, `activities.html`, `projects.html`, `contact.html`, `404.html`.
+Pages: `index.html` (home: positioning, key facts, projects, experience preview, future plans), `education.html`, `activities.html` (labelled "Experience"), `projects.html` (case studies), `contact.html`, `404.html`.
+Fonts: `fonts/` holds self-hosted Inter and Noto Serif subsets with their OFL licences; never load fonts from a CDN.
 Out of scope: backend, database, authentication, analytics, cookies, CSS/JS frameworks, build tools.
 
 ## Repository map

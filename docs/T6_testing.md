@@ -13,7 +13,7 @@
 | T-02 | Language switch on all pages updates lang/title/aria-pressed | PASS | PASS | PASS | PASS (Рус on Education, screenshot 11) |
 | T-03 | Language persists between pages | PASS | PASS | PASS | PASS |
 | T-04 | `?lang=ru` selects Russian | PASS | PASS | PASS | PASS |
-| T-05 | Key parity KK/RU/EN, no empty/undefined keys | PASS (78 keys) | PASS | PASS (111 keys) | n/a (static) |
+| T-05 | Key parity KK/RU/EN, no empty/undefined keys | PASS (78 keys) | PASS | PASS (111 keys; 157 in v1.1.0) | n/a (static) |
 | T-06 | No horizontal scroll 320-1920 px (Kazakh) | PASS | PASS | PASS | PASS (manual, iPhone) |
 | T-07 | Mobile menu: hidden, opens (aria-expanded), Escape closes | FAIL (Escape) | PASS | PASS | PASS (manual) |
 | T-08 | 3 localized validation errors + aria-invalid in KK/RU/EN | FAIL (no aria-invalid) | FAIL (only first field validated, regression) | PASS | PASS (screenshot 12) |
@@ -22,7 +22,7 @@
 | T-11 | Skip link is first focus target, visible focus | PASS | PASS | PASS | - |
 | T-12 | `rel="noopener noreferrer"`, all images have alt | FAIL (no noreferrer) | PASS | PASS | - |
 | T-13 | Unknown URL → HTTP 404 custom page | PASS | PASS | PASS | PASS |
-| T-14 | Page < 500 KB, UTF-8, no JS errors | PASS | PASS | PASS (max ≈ 150 KB) | PASS (UTF-8) |
+| T-14 | Page < 500 KB, UTF-8, no JS errors | PASS | PASS | PASS (max ≈ 150 KB; v1.1.0 max ≈ 312 KB with all fonts) | PASS (UTF-8) |
 | T-15 | prefers-reduced-motion shows content | PASS | PASS | PASS | - |
 | T-16 | Content visible without JavaScript | FAIL (opacity 0) | PASS | PASS | - |
 | T-17 | Header/nav/footer identical on all pages | - | - | PASS | - |
@@ -31,6 +31,8 @@
 | **Total** | | **11/16** | **15/16 (+T-19 fail)** | **19/19** | all executed checks pass |
 
 \* In v1 and v3, T-09 only checked that the email address appeared in the status message (weak oracle, found by an independent AI review, see T7 7.3). Since v1.0.1 the test captures the real `mailto:` navigation through the Chrome DevTools Protocol and checks recipient, subject and body.
+
+**Regression run for v1.1.0 (3 Dec 2026):** after the professional redesign the full suite was run again on the new pages: 19/19 PASS, 0 axe-core violations, html-validate 0 errors (`tests/results-v1.1.json`).
 
 Additional automated checks (final): `html-validate` 0 errors on 6 pages; `node --check` OK for 7 JS files.
 
@@ -71,6 +73,7 @@ Additional automated checks (final): `html-validate` 0 errors on 6 pages; `node 
 | D-14 | Independent AI review | "Message from" / "From:" in the generated email not translated | Strings in JS | Keys `contact.mailSubject`, `contact.mailFrom` | T-09 |
 | D-15 | Independent AI review | T-09 could pass without a real mailto URL; T-14 summed sizes before all bodies loaded | Weak test oracles | CDP navigation capture; `Promise.all` over bodies | Test rerun 19/19 |
 | D-12 | bolt Publish | Preview and publish failed (no package.json) | Generator omitted it | Added preview/build script (dev only) | bolt publish OK |
+| D-16 | bolt.new design review (exchange 10) | Keyboard focus ring `#e1a82b` had only about 2:1 contrast against white (below the 3:1 non-text contrast guideline) | Colour chosen for looks, not checked | Focus colour `#a46100` (4.90:1) | T-11, manual |
 
 ## 6.5 Manual user testing
 **Round 1, prototype v1 (30 Nov 2026), Kairat Daniyarbekov, iPhone 15 / Safari:** (1) every page except Home showed "not found" → D-01; (2) suggested putting all information on the Home page with scroll buttons → partly accepted: Home now has an overview with 4 section cards (pages kept separate for per-page titles and languages); (3) asked for more detailed information → subject descriptions, roles in projects, olympiad level, UNICEF details added.

@@ -12,6 +12,9 @@
 | 7 | Documentation | Claude in Cowork, claude-opus-5-5 | 29 Nov - 1 Dec 2026 | Draft T1-T8 documents, diagrams and report from facts provided by the author | Draft documents | Generic phrases, facts needing confirmation (school name) | Author confirmed facts and edited | Checked against content inventory |
 | 8 | Independent review | Another AI assistant (chosen by the author) | 1 Dec 2026 | Review the whole submission package | 8 findings (7.3) + a second round of 6 findings (UML images, browser coverage, exact prompts, consistency) | One finding concerned the evidence itself | All accepted → v1.0.1 and final documents | Each finding reproduced; 19/19 tests |
 | 9 | Applying reviews | Claude in Cowork · claude-opus-5-5 | 1-2 Dec 2026 | Student's exact messages with the reviewers' findings (03_AI_Evidence, exchanges 7 and 8) | Fixes in code, tests and documents | Diagram images missing in the report (placeholder text), table artefacts after removing dashes | Fixed and re-checked | 19/19 tests; PDFs re-read page by page |
+| 10 | Redesign (content + visuals) | Claude in Chrome · claude-opus-5-5 | 3 Dec 2026 | Teacher's feedback ("more professional, not as a high school student"); student's exact message (03_AI_Evidence, exchange 9) | New structure and texts in KK/RU/EN, case studies, experience timeline, self-hosted Inter, draft v1.1.0 | Two sentences claimed more than the facts ("I reply to every message", hobbies "keep me balanced"); IELTS label "professional working English" was an interpretation | Removed / reworded to neutral facts | 19/19 tests, axe 0, html-validate 0, screenshots in 3 languages |
+| 11 | Design review | bolt.new, Plan mode ("Standard") | 3 Dec 2026 | Senior product designer review: why it looks student-like, information architecture, fonts, palette with contrast, components, tone of voice; only owner facts | Redesign spec (screenshots `20_*`, `21_*`) | Suggested SAT in the key facts, a footer language switcher and "availability" on Contact | Decisions in 7.4 | Each point compared with the draft and the facts |
+| 12 | Applying the design review + documents | Claude in Chrome · claude-opus-5-5 | 3 Dec 2026 | Student's exact message (03_AI_Evidence, exchange 11) with the bolt spec | Palette, Noto Serif headings, focus colour, experience preview, footer privacy link, docs and PDFs | Low-contrast focus ring (D-16) | Fixed | 19/19 tests, axe 0, Kazakh glyphs checked in screenshots |
 
 Context engineering used in every bolt prompt: requirement IDs, repository map (file names and responsibilities), constraints (InfinityFree, no framework, UTF-8), exact content facts, "do not invent" rule, and test IDs with observed failures instead of vague "fix bugs" requests. bolt.new free tokens were limited (≈198K at the start); planning and review were run in Plan mode, and refactoring was done outside bolt to save tokens.
 
@@ -49,3 +52,20 @@ To check the work with a reviewer that had not produced it, the author asked a d
 | AI Evidence for Claude exchanges gave a summary instead of the complete response | Accepted | 03_AI_Evidence now contains the complete session transcript for exchanges 3 and 6 |
 
 All findings were verified by the author before being applied; the result is release v1.0.1 (19/19 tests).
+
+## 7.4 Design review by bolt.new (Plan mode, 3 Dec 2026), findings and decisions
+Reviewer: bolt.new agent in Plan mode (no code changes), prompt and complete response as screenshots in `docs/ai-evidence/screenshots/20_*` and `21_*`. Every point was compared with the v1.1.0 draft and with the owner-confirmed facts before deciding.
+
+| # | Suggestion | Decision | Reason / evidence |
+|---|---|---|---|
+| G1 | Palette: ink #16232E (15.98:1), muted #53616D (6.37:1), petrol accent #0B5C73 (7.52:1), soft background #F4F7F8 | **Accepted** | Same direction as the draft, slightly stronger contrast; values copied into `:root` |
+| G2 | Gold focus/highlight #A46100 (4.90:1) | **Accepted** | The draft's focus ring #E1A82B had only about 2:1 contrast on white (defect D-16) |
+| G3 | Serif headings (Noto Serif) for an editorial, professional look; self-host WOFF2 with Kazakh letters | **Accepted** | Headings now use Noto Serif; Kazakh letters are a 5 KB subset; checked in the Kazakh screenshots |
+| G4 | Home: experience preview, short goal statement, footer privacy link | **Accepted** | "Work and leadership" section on Home; the 2028 business-analyst plan added to the intro; Privacy link in the footer |
+| G5 | Body font Noto Sans and a fixed px type scale | **Corrected** | Kept Inter for body text (already self-hosted with Kazakh glyphs, smaller); used the suggested sizes as `clamp()` ranges so they scale between mobile and desktop |
+| G6 | Key-facts strip with SAT 1510 | **Corrected** | SAT is a school-level test and works against the teacher's remark; the strip shows the degree, projects, IELTS and the UNICEF award, and SAT stays on the Experience page under honours |
+| G7 | Language switcher repeated in the footer | **Rejected** | The header switcher is on every page already; a second control adds noise and would change the shared footer checked by T-17 |
+| G8 | Contact page should show "availability" | **Rejected** | Availability is not an owner-confirmed fact; the do-not-invent rule (R-03) applies |
+
+Summary: 4 accepted, 2 corrected, 2 rejected. Like the code review in 7.2, the design review was useful for things the tests do not see (visual hierarchy, contrast of the focus ring) but also proposed content that would have broken the factual baseline.
+

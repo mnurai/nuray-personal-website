@@ -1,7 +1,7 @@
 # T1. Requirements Baseline and Agile Plan
 
 ## 1.1 Product vision
-A minimalist, three-language (Kazakh / Russian / English) personal website for **Nuray Mukhambet**, a 3rd-year Information Systems student at KBTU. It presents her education, completed subjects, interests, achievements, extracurricular activities, projects and future plans, and gives visitors a safe way to contact her. It is hosted for free on InfinityFree over HTTPS.
+A professional, three-language (Kazakh / Russian / English) portfolio website for **Nuray Mukhambet**, a 3rd-year Information Systems student at KBTU and aspiring business analyst. It presents her positioning, education, completed coursework, work experience, volunteering, achievements, interests, projects as case studies and future plans, and gives visitors a safe way to contact her. It is hosted for free on InfinityFree over HTTPS.
 
 ## 1.2 Target audience and user goals
 | Audience | Goal |
@@ -35,12 +35,12 @@ A minimalist, three-language (Kazakh / Russian / English) personal website for *
 ## 1.6 Functional requirements
 | ID | Requirement | Priority |
 |---|---|---|
-| FR-01 | The Home page shows the owner's name, photo, short introduction and future plans. | Must |
+| FR-01 | The Home page shows the owner's name, photo, professional positioning, key facts, focus areas, recent projects, an experience preview and future plans. | Must |
 | FR-02 | Every page has a language selector (Қазақша / Русский / English) that switches all visible text without leaving the current page. | Must |
 | FR-03 | The selected language is remembered between pages and visits (localStorage) and can be set by URL parameter `?lang=kk|ru|en`. | Must |
 | FR-04 | The Education page presents KBTU (school, major, year of study, start year) and previous high school (NIS Taldykorgan). | Must |
 | FR-05 | The Education page lists completed subjects with an accurate one-line description each. | Must |
-| FR-06 | The Activities page presents hobbies, achievements and extracurricular activities. | Must |
+| FR-06 | The Experience page (`activities.html`) presents work experience, volunteering (extracurricular activities), honours/achievements and hobbies. | Must |
 | FR-07 | The Projects page presents projects with tech stack and safe links only (public repositories). | Must |
 | FR-08 | The Contact page provides a contact form (name, email, message) with client-side validation messages in the active language. | Must |
 | FR-09 | On valid submission the form opens the visitor's email client with a pre-filled message to the university email; no data is stored on the server. | Must |
@@ -107,6 +107,14 @@ A minimalist, three-language (Kazakh / Russian / English) personal website for *
 
 **Iteration 1 (Prototype):** B-01 - B-05 generated with bolt.new from the requirements and design.
 **Iteration 2 (Quality & Launch):** B-06 - B-11, testing, agentic review, deployment.
+**Iteration 3 (Professional redesign, v1.1.0, 3 Dec 2026):** B-13 - B-16, after the teacher's feedback at the launch review.
+
+| # | Backlog item | Linked | Priority | Iteration |
+|---|---|---|---|---|
+| B-13 | Reposition content as a business-analyst portfolio (hero, key facts, focus areas, experience first, projects as case studies) in KK/RU/EN | FR-01, FR-06, FR-07, US-04 | Must | 3 |
+| B-14 | Visual system: self-hosted fonts with Kazakh glyphs, palette, components | NFR-03, NFR-04, NFR-09 | Must | 3 |
+| B-15 | Design review by bolt.new (Plan mode) and decisions | T7 | Must | 3 |
+| B-16 | Regression tests, documentation, release v1.1.0 and redeploy | NFR-07, T6, T8 | Must | 3 |
 
 ## 1.10 Supervision checkpoints
 | Checkpoint | Date | Status | Content of the checkpoint | What changed afterwards |
@@ -116,3 +124,4 @@ A minimalist, three-language (Kazakh / Russian / English) personal website for *
 | Checkpoint #03 Prototype review | 29-30 Nov 2026 | Completed | First deployed version, repository structure, identified risks | Deployed prototype showed 404 on all pages except Home (D-01), confirmed by the manual tester; Kazakh text and school name marked for correction; overview section and more detailed content added |
 | Checkpoint #04 Quality review | 1 Dec 2026 | Completed | Traceability, executed tests, defects, agentic review, corrections | Debugging (v3), agentic review (6 accepted, 2 corrected, 1 rejected), regression D-07 fixed, refactoring, 19/19 tests, traceability table completed |
 | Checkpoint #05 Launch review | 1 Dec 2026 | Completed | Public URL, final evidence, reflection, short demonstration | Final checks on the public URL, second manual test passed, independent AI review led to release v1.0.1 |
+| Checkpoint #05 follow-up (teacher feedback) | 3 Dec 2026 | Completed | Teacher's comment on the launched site: make it more professional and high-level, "not as a high school student" | Iteration 3: content repositioned as a business-analyst portfolio, new visual system, bolt.new design review (3 accepted groups, 2 corrected, 3 rejected), release v1.1.0 |

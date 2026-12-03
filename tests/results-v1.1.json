@@ -1,0 +1,122 @@
+{
+  "target": "..",
+  "date": "2026-12-03T12:13:10.295Z",
+  "passed": 19,
+  "total": 19,
+  "results": [
+    {
+      "id": "T-01",
+      "name": "Navigation links resolve on every page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "T-02",
+      "name": "Language switch (kk/ru/en) on all 5 pages updates <html lang>, title, aria-pressed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "T-03",
+      "name": "Selected language persists to another page (localStorage)",
+      "pass": true,
+      "detail": "lang=kk"
+    },
+    {
+      "id": "T-04",
+      "name": "?lang=ru parameter selects Russian",
+      "pass": true,
+      "detail": "ru | Проекты | Нурай Мухамбет"
+    },
+    {
+      "id": "T-05",
+      "name": "Translation key parity and completeness (KK/RU/EN)",
+      "pass": true,
+      "detail": "157 keys × 3 languages"
+    },
+    {
+      "id": "T-06",
+      "name": "No horizontal scroll at 320-1920 px (Kazakh, longest text)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "T-07",
+      "name": "Mobile menu: hidden by default, opens with aria-expanded=true, closes with Escape",
+      "pass": true,
+      "detail": "before=false after={\"exp\":\"true\",\"vis\":true} escape=false"
+    },
+    {
+      "id": "T-08",
+      "name": "Contact form shows 3 localized validation errors (and aria-invalid) in KK/RU/EN",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "T-09",
+      "name": "Valid form → exact mailto URL (recipient, encoded subject/body), status message, no HTML injection",
+      "pass": true,
+      "detail": "to=n_mukhambet@kbtu.kz subject=\"Message from Test <script>alert(1)</script>\" status=\"Your email app should open now. If it do\""
+    },
+    {
+      "id": "T-10",
+      "name": "axe-core: 0 WCAG 2.1 AA violations on all 6 pages",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "T-11",
+      "name": "Keyboard: first Tab focuses visible skip link to #main",
+      "pass": true,
+      "detail": "{\"cls\":\"skip-link\",\"href\":\"#main\",\"outline\":\"solid\",\"main\":true}"
+    },
+    {
+      "id": "T-12",
+      "name": "External links use rel=\"noopener noreferrer\"; all images have alt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "T-13",
+      "name": "Unknown URL → HTTP 404 + custom page with link to Home",
+      "pass": true,
+      "detail": "status=404 h1=\"Page not found\""
+    },
+    {
+      "id": "T-14",
+      "name": "Each page < 500 KB, UTF-8, no JS errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "T-15",
+      "name": "prefers-reduced-motion: content fully visible immediately",
+      "pass": true,
+      "detail": "opacity=1"
+    },
+    {
+      "id": "T-16",
+      "name": "Without JavaScript the English content is visible",
+      "pass": true,
+      "detail": "opacity=1"
+    },
+    {
+      "id": "T-17",
+      "name": "Header, navigation, language switcher and footer identical on all 5 pages",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "T-18",
+      "name": "Switching language re-renders in place (no reload, scroll kept, clean URL)",
+      "pass": true,
+      "detail": "scrollBefore=300 {\"marker\":42,\"y\":300,\"lang\":\"kk\",\"h1\":\"Білім\"} cleanUrl=true"
+    },
+    {
+      "id": "T-19",
+      "name": "Nested missing URL → styled 404 with working Home link and language switcher",
+      "pass": true,
+      "detail": "status=404 styled=true home=http://127.0.0.1:35497/ (200)"
+    }
+  ]
+}
