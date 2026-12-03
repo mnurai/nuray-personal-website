@@ -1,15 +1,16 @@
 # Nuray Mukhambet: personal website (TSIS #01)
 
-Minimalist, trilingual (**Қазақша / Русский / English**) personal website of Nuray Mukhambet, 3rd-year Information Systems student at KBTU. Built through a documented vibe-coding workflow for the KBTU *Software Engineering* course, TSIS #01.
+Professional, trilingual (**Қазақша / Русский / English**) personal website of Nuray Mukhambet, 3rd-year Information Systems student at KBTU. Built through a documented vibe-coding workflow for the KBTU *Software Engineering* course, TSIS #01.
 
 - **Live site:** https://nuray-mukhambet.freedev.app (InfinityFree, HTTPS)
 - **Vibe-coding platform:** bolt.new, project "Personal Website Planning": https://bolt.new/p/73308509 (preview: https://personal-website-pla-yf6e.bolt.host)
-- **Release:** `v1.0.1`
+- **Release:** `v1.1.0` (professional redesign; earlier: `v1.0.1`, `v1.0.0`)
 
 ## Features
-- 5 pages (Home with overview and future plans, Education, Activities, Projects, Contact) + custom 404
+- 5 pages (Home with positioning, key facts, focus areas, projects, experience preview and future plans; Education; Experience (`activities.html`); Projects as case studies; Contact) + custom 404
+- Self-hosted fonts (Inter, Noto Serif; SIL OFL, licences in `fonts/`), Kazakh glyphs included
 - Language switch on every page, in place (no reload), remembered in `localStorage`, shareable `?lang=kk|ru|en`
-- Translated titles, meta descriptions, `aria-label`s, `alt` text and validation messages (111 keys × 3 languages)
+- Translated titles, meta descriptions, `aria-label`s, `alt` text and validation messages (157 keys × 3 languages)
 - Responsive 320-1920 px, accessible (skip link, focus styles, labelled controls, WCAG 2.1 AA, 0 axe-core violations), works without JavaScript, respects reduced motion
 - Contact form with localized validation that opens the visitor's mail app, no server; the site sets no analytics, tracking or advertising cookies
 
