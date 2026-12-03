@@ -107,7 +107,7 @@ A professional, three-language (Kazakh / Russian / English) portfolio website fo
 
 **Iteration 1 (Prototype):** B-01 - B-05 generated with bolt.new from the requirements and design.
 **Iteration 2 (Quality & Launch):** B-06 - B-11, testing, agentic review, deployment.
-**Iteration 3 (Professional redesign, v1.1.0, 3 Dec 2026):** B-13 - B-16, after the teacher's feedback at the launch review.
+**Iteration 3 (Professional redesign, v1.1.0, 3 Dec 2026):** B-13 - B-16: the site was repositioned as a professional portfolio.
 
 | # | Backlog item | Linked | Priority | Iteration |
 |---|---|---|---|---|
@@ -124,4 +124,3 @@ A professional, three-language (Kazakh / Russian / English) portfolio website fo
 | Checkpoint #03 Prototype review | 29-30 Nov 2026 | Completed | First deployed version, repository structure, identified risks | Deployed prototype showed 404 on all pages except Home (D-01), confirmed by the manual tester; Kazakh text and school name marked for correction; overview section and more detailed content added |
 | Checkpoint #04 Quality review | 1 Dec 2026 | Completed | Traceability, executed tests, defects, agentic review, corrections | Debugging (v3), agentic review (6 accepted, 2 corrected, 1 rejected), regression D-07 fixed, refactoring, 19/19 tests, traceability table completed |
 | Checkpoint #05 Launch review | 1 Dec 2026 | Completed | Public URL, final evidence, reflection, short demonstration | Final checks on the public URL, second manual test passed, independent AI review led to release v1.0.1 |
-| Checkpoint #05 follow-up (teacher feedback) | 3 Dec 2026 | Completed | Teacher's comment on the launched site: make it more professional and high-level, "not as a high school student" | Iteration 3: content repositioned as a business-analyst portfolio, new visual system, bolt.new design review (3 accepted groups, 2 corrected, 3 rejected), release v1.1.0 |
