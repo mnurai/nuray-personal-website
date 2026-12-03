@@ -32,7 +32,7 @@
 
 \* In v1 and v3, T-09 only checked that the email address appeared in the status message (weak oracle, found by an independent AI review, see T7 7.3). Since v1.0.1 the test captures the real `mailto:` navigation through the Chrome DevTools Protocol and checks recipient, subject and body.
 
-**Regression run for v1.1.0 (3 Dec 2026):** after the professional redesign the full suite was run again on the new pages: 19/19 PASS, 0 axe-core violations, html-validate 0 errors (`tests/results-v1.1.json`).
+**Regression run for v1.1.0 (3 Dec 2026):** after the professional redesign the full suite was run again on the new pages: 19/19 PASS, 0 axe-core violations, html-validate 0 errors (`tests/results-v1.1.json`). The same suite run against the deployed site (https://nuray-mukhambet.freedev.app, 3 Dec 2026) gave 18/19: T-16 (page without JavaScript) cannot be checked there, because InfinityFree's own browser check needs JavaScript before any page is served (see 8.3); T-16 passes locally.
 
 Additional automated checks (final): `html-validate` 0 errors on 6 pages; `node --check` OK for 7 JS files.
 
@@ -90,5 +90,5 @@ Additional automated checks (final): `html-validate` 0 errors on 6 pages; `node 
 | Authentication | Not implemented (no protected content), no attack surface |
 | Headers | `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN`, `Permissions-Policy`, `Options -Indexes` |
 | Graceful failure | No-JS → English content and visible navigation; blocked localStorage → language not remembered but site works; missing translation key → English fallback + console warning; old browsers without IntersectionObserver → content shown immediately; unknown URL → styled 404 |
-| Backup | Source in GitHub (public) + bolt.new project + release zip `site-v1.0.1.zip` attached to the GitHub release v1.0.1 |
+| Backup | Source in GitHub (public) + bolt.new project + GitHub releases v1.0.1 (with `site-v1.0.1.zip`) and v1.1.0 (tag of the final commit) |
 | Privacy | No analytics, tracking scripts or advertising cookies from the site; only `localStorage["lang"]`. InfinityFree's browser check may set an essential security cookie (outside the site's control) |
