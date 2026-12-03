@@ -3,7 +3,7 @@
 ## 6.1 Test approach
 - **Automated:** `tests/run-tests.js` (Playwright/Chromium + axe-core 4.10), 19 tests, run against an Apache-like static server (no extensionless rewrites, custom 404) so results match InfinityFree. HTML validated with `html-validate` (recommended rules), JS syntax with `node --check`.
 - **Deployed-site checks:** executed in Chrome on https://nuray-mukhambet.freedev.app (status of every page/asset, language switching, form validation, nested 404, HTTPS, UTF-8, Kazakh characters), screenshots in `docs/ai-evidence/screenshots/1x_*`.
-- **Manual user testing:** classmate Kairat Daniyarbekov, iPhone 15 / Safari, 9-step checklist, two rounds (prototype and final).
+- **Manual user testing:** classmate Kairat Daniyarbekov, iPhone 15 / Safari, 9-step checklist, two rounds (prototype and final) plus a third check of the redesigned v1.1.0.
 - **Browser compatibility:** Chromium (automated), Chrome desktop (deployed), Safari iOS (manual tester). Firefox and Edge were not tested (no Firefox/WebKit engine in the test environment; Edge was not available to the author), so NFR-08 is recorded as partially verified.
 
 ## 6.2 Test results across releases
@@ -73,12 +73,14 @@ Additional automated checks (final): `html-validate` 0 errors on 6 pages; `node 
 | D-14 | Independent AI review | "Message from" / "From:" in the generated email not translated | Strings in JS | Keys `contact.mailSubject`, `contact.mailFrom` | T-09 |
 | D-15 | Independent AI review | T-09 could pass without a real mailto URL; T-14 summed sizes before all bodies loaded | Weak test oracles | CDP navigation capture; `Promise.all` over bodies | Test rerun 19/19 |
 | D-12 | bolt Publish | Preview and publish failed (no package.json) | Generator omitted it | Added preview/build script (dev only) | bolt publish OK |
-| D-16 | bolt.new design review (exchange 10) | Keyboard focus ring `#e1a82b` had only about 2:1 contrast against white (below the 3:1 non-text contrast guideline) | Colour chosen for looks, not checked | Focus colour `#a46100` (4.90:1) | T-11, manual |
+| D-16 | bolt.new design review (03_AI_Evidence, exchange 7) | Keyboard focus ring `#e1a82b` had only about 2:1 contrast against white (below the 3:1 non-text contrast guideline) | Colour chosen for looks, not checked | Focus colour `#a46100` (4.90:1) | T-11, manual |
 
 ## 6.5 Manual user testing
 **Round 1, prototype v1 (30 Nov 2026), Kairat Daniyarbekov, iPhone 15 / Safari:** (1) every page except Home showed "not found" → D-01; (2) suggested putting all information on the Home page with scroll buttons → partly accepted: Home now has an overview with 4 section cards (pages kept separate for per-page titles and languages); (3) asked for more detailed information → subject descriptions, roles in projects, olympiad level, UNICEF details added.
 
 **Round 2, final release v1.0.1 (1 Dec 2026), same tester and device:** all 9 checklist steps passed. Tester's feedback: "Everything is good and works correctly" (navigation from every page, three languages, form validation and mail app, external links, 404). No new defects.
+
+**Round 3, redesigned release v1.1.0 (3 Dec 2026), same tester, on the deployed site:** checked the new version after the professional redesign. Tester's feedback (translated): "Everything works well, and it is great that the design has changed a bit." No new defects.
 
 ## 6.6 Security and dependability review
 | Area | Status |
