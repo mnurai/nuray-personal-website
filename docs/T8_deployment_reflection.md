@@ -14,7 +14,10 @@
 | Repository | https://github.com/mnurai/nuray-personal-website |
 | bolt.new project | "Personal Website Planning", https://bolt.new/p/73308509 (internal id sb1-tocwrfmf), preview https://personal-website-pla-yf6e.bolt.host |
 
-## 8.2 Checks on the public URL (1 Dec 2026, Chrome desktop + iPhone 15 Safari)
+## 8.2 Checks on the public URL
+**Release v1.1.0 (3 Dec 2026):** the automated suite was run against https://nuray-mukhambet.freedev.app: 18/19 passed (all pages and assets 200, three languages, persistence, `?lang=`, responsive 320-1920 px, mobile menu, localized validation, exact `mailto:` URL, 0 axe-core violations, custom 404 also on nested URLs). T-16 (no JavaScript) cannot run on the host because its browser check needs JavaScript. The browser loaded all six font files (Inter and Noto Serif, Latin, Cyrillic and Kazakh subsets) with no 4xx responses. Screenshots of the live site are in section 8.5 of the report.
+
+**Release v1.0.1 (1 Dec 2026, Chrome desktop + iPhone 15 Safari):**
 - All 5 pages, CSS, 4 scripts, 3 dictionaries, photo and favicon return HTTP 200; `/no-such-page` and `/a/b/missing-page` return 404 with the styled custom page.
 - Language switching on every page (Қаз/Рус/Eng), persistence between pages, `?lang=` links; Kazakh letters render correctly; `document.characterSet = UTF-8`.
 - Contact form: localized errors in all three languages; valid input opens the mail app.
