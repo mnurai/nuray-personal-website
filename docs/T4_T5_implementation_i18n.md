@@ -74,7 +74,7 @@ docs/                     T1-T8 documents, diagrams, wireframes, AI evidence
 Terminology is kept consistent across pages (e.g. Білім/Образование/Education always for the same section).
 
 ## 4.6 Professional redesign (iteration 3, release v1.1.0)
-After the teacher's feedback ("more professional, high-level, not as a high school student") the site was repositioned as the portfolio of an aspiring business analyst. Facts were not changed; only structure, wording and visuals.
+In iteration 3 the site was repositioned as the portfolio of an aspiring business analyst. Facts were not changed; only structure, wording and visuals.
 
 | Area | v1.0.1 | v1.1.0 |
 |---|---|---|
@@ -84,5 +84,5 @@ After the teacher's feedback ("more professional, high-level, not as a high scho
 | Projects | Cards with description and stack | Case studies: overview, my role, stack, link; skills grouped into analysis/design and development |
 | Visuals | System fonts, plain cards | Inter + Noto Serif (self-hosted), palette and focus colour from the bolt.new design review, sticky header, contact band |
 
-Who did what: Claude drafted the new structure and texts in three languages from `docs/content_facts.md`; bolt.new (Plan mode) reviewed the design and proposed the palette, type pairing and information architecture (03_AI_Evidence, exchange 10); Claude applied the accepted points; the author checked every claim and translation.
+Who did what: Claude drafted the new structure and texts in three languages from `docs/content_facts.md`; bolt.new (Plan mode) reviewed the design and proposed the palette, type pairing and information architecture (03_AI_Evidence, exchange 7); Claude applied the accepted points; the author checked every claim and translation.
 
