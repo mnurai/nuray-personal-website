@@ -13,7 +13,7 @@ Every page: header (NM mark + name, nav, language switcher KK|RU|EN), main, foot
 Diagram source: `docs/diagrams/sitemap.mmd`. The file name `activities.html` is kept so that links and tests stay stable; its navigation label is "Experience".
 
 ## 3.2 Low-fidelity wireframes
-Iteration 1 wireframes (`docs/wireframes/wireframe-desktop.png`, `wireframe-mobile.png`) were used for the first version. After the teacher's feedback the layout was redesigned; the v1.1.0 wireframes are `docs/wireframes/wireframe-v1.1-desktop.png` and `wireframe-v1.1-mobile.png` (rendered from `wireframes-v1.1.html`). Desktop is > 760 px, mobile is ≤ 760 px.
+Iteration 1 wireframes (`docs/wireframes/wireframe-desktop.png`, `wireframe-mobile.png`) were used for the first version. In iteration 3 the layout was redesigned; the v1.1.0 wireframes are `docs/wireframes/wireframe-v1.1-desktop.png` and `wireframe-v1.1-mobile.png` (rendered from `wireframes-v1.1.html`). Desktop is > 760 px, mobile is ≤ 760 px.
 
 ```
 DESKTOP (v1.1.0)                                   MOBILE (v1.1.0)
